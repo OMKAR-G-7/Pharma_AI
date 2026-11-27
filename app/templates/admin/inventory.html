@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Agentic AI Pharma System — final-year B.Tech AI &amp; Data Science project (frontend demo).">
+<title>Inventory · Agentic AI Pharma System</title>
+<link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body data-page="inventory" data-portal="admin" data-title="Inventory">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <div class="app-main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content" id="main">
+
+<div class="page-head"><div><h2 class="mb-0">Medicine inventory</h2><p id="count"></p></div><button type="button" class="btn btn-primary" id="addBtn"><i class="fa-solid fa-plus"></i> Add medicine</button></div>
+<div class="alert alert-warning mb-2" id="lowBanner" hidden><i class="fa-solid fa-triangle-exclamation"></i><div class="grow"><span></span></div><button type="button" class="btn btn-outline btn-sm" id="showLow">Show low stock</button></div>
+<div class="toolbar">
+  <div class="search"><i class="fa-solid fa-magnifying-glass"></i><label for="q" class="sr-only">Search inventory</label><input type="search" id="q" placeholder="Search by name, generic or ID"></div>
+  <label class="sr-only" for="cat">Category</label><select id="cat"><option value="">All categories</option></select>
+  <label class="sr-only" for="sort">Sort</label><select id="sort"><option value="name-asc">Name A–Z</option><option value="name-desc">Name Z–A</option><option value="price-asc">Price ↑</option><option value="price-desc">Price ↓</option><option value="stock-asc">Stock ↑</option><option value="stock-desc">Stock ↓</option><option value="id-asc">ID</option></select>
+  <label class="check"><input type="checkbox" id="lowOnly"> Low stock only</label>
+</div>
+<div class="table-wrap"><table class="table" style="min-width:980px"><thead><tr><th>Medicine</th><th>ID</th><th>Category</th><th>Price (₹)</th><th>Stock</th><th>Min level</th><th>Rx</th><th>Status</th><th>Actions</th></tr></thead><tbody id="invBody"></tbody></table></div>
+<p class="text-xs text-muted mt-2">Tip: edit price or stock directly in the table — it saves when you leave the field and appears instantly in the customer catalogue.</p>
+    </main>
+  </div>
+</div>
+<script src="../assets/js/catalog-data.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/orders.js"></script>
+<script src="../assets/js/medicines.js"></script>
+<script src="../assets/js/admin.js"></script>
+</body>
+</html>

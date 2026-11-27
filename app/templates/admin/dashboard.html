@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | PharmAgent</title>
+
+    <link rel="stylesheet" href="/static/css/pharmacist.css">
+    <link rel="stylesheet" href="/static/css/admin-dashboard.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <i class="fa-solid fa-staff-snake"></i>
+        PharmAgent
+    </div>
+
+    <div class="portal-label">ADMIN PORTAL</div>
+
+    <nav>
+
+        <button class="nav-item active" data-section="overview">
+            <i class="fa-solid fa-chart-line"></i>
+            Overview
+        </button>
+
+        <button class="nav-item" data-section="inventory">
+            <i class="fa-solid fa-boxes-stacked"></i>
+            Inventory
+        </button>
+
+        <button class="nav-item" data-section="orders">
+            <i class="fa-solid fa-cart-shopping"></i>
+            Orders
+        </button>
+
+        <button class="nav-item" data-section="finance">
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+            Financial Analytics
+        </button>
+
+        <button class="nav-item" data-section="prescriptions">
+            <i class="fa-solid fa-file-prescription"></i>
+            Prescriptions
+        </button>
+
+    </nav>
+
+    <button id="logout-button" class="logout-button">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Logout
+    </button>
+
+    <div class="sidebar-footer">
+        <i class="fa-solid fa-shield-halved"></i>
+        Administrator access
+    </div>
+
+</aside>
+
+<main class="main-content">
+
+    <header class="page-header">
+
+        <div>
+            <h1 id="page-title">Admin Dashboard</h1>
+            <p>Manage pharmacy operations and monitor performance.</p>
+        </div>
+
+        <button id="refresh-button" class="btn btn-primary">
+            <i class="fa-solid fa-rotate"></i>
+            Refresh
+        </button>
+
+    </header>
+
+    <div class="demo-banner">
+        <i class="fa-solid fa-circle-info"></i>
+        Development environment — Test payments and simulated inventory
+    </div>
+
+    <div id="notification" role="status" hidden></div>
+
+    <!-- OVERVIEW -->
+
+    <section id="overview" class="dashboard-section">
+
+        <div class="stats-grid">
+
+            <article class="stat-card">
+                <span>Total Customers</span>
+                <h2 id="total-customers">—</h2>
+            </article>
+
+            <article class="stat-card">
+                <span>Active Medicines</span>
+                <h2 id="total-medicines">—</h2>
+            </article>
+
+            <article class="stat-card">
+                <span>Total Orders</span>
+                <h2 id="total-orders">—</h2>
+            </article>
+
+            <article class="stat-card pending-card">
+                <span>Pending Orders</span>
+                <h2 id="pending-orders">—</h2>
+            </article>
+
+            <article class="stat-card approved-card">
+                <span>Gross Test Payments</span>
+                <h2 id="overview-gross">—</h2>
+            </article>
+
+            <article class="stat-card rejected-card">
+                <span>Processed Refunds</span>
+                <h2 id="overview-refunds">—</h2>
+            </article>
+
+            <article class="stat-card approved-card">
+                <span>Net Test Collections</span>
+                <h2 id="overview-net">—</h2>
+            </article>
+
+            <article class="stat-card pending-card">
+                <span>Pending Prescriptions</span>
+                <h2 id="pending-prescriptions">—</h2>
+            </article>
+
+        </div>
+
+        <div class="analytics-grid">
+
+            <section class="table-card">
+                <h2>Order Distribution</h2>
+                <div id="order-distribution"></div>
+            </section>
+
+            <section class="table-card">
+                <h2>Inventory Sources</h2>
+                <div id="inventory-distribution"></div>
+            </section>
+
+        </div>
+
+    </section>
+
+    <!-- INVENTORY -->
+
+    <section id="inventory" class="dashboard-section" hidden>
+
+        <div class="stats-grid">
+
+            <article class="stat-card pending-card">
+                <span>Low Stock</span>
+                <h2 id="low-stock">—</h2>
+            </article>
+
+            <article class="stat-card rejected-card">
+                <span>Out of Stock</span>
+                <h2 id="out-of-stock">—</h2>
+            </article>
+
+        </div>
+
+        <section class="table-card">
+
+            <h2>Stock Alerts</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product ID</th>
+                            <th>Medicine</th>
+                            <th>Available Stock</th>
+                            <th>Source</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="stock-table"></tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <section class="table-card inventory-management">
+
+    <div class="table-header">
+        <h2>Manage Inventory</h2>
+    </div>
+
+    <div class="inventory-toolbar">
+
+        <input
+            type="search"
+            id="inventory-search"
+            placeholder="Search medicine or product ID..."
+        >
+
+        <select id="inventory-filter">
+            <option value="ALL">All Medicines</option>
+            <option value="AVAILABLE">Available</option>
+            <option value="LOW_STOCK">Low Stock</option>
+            <option value="OUT_OF_STOCK">Out of Stock</option>
+            <option value="UNKNOWN">Unknown Stock</option>
+        </select>
+
+        <button id="inventory-search-button"
+                class="btn btn-primary">
+            Search
+        </button>
+
+    </div>
+
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Product ID</th>
+                    <th>Medicine</th>
+                    <th>Selling Price</th>
+                    <th>Purchase Cost</th>
+                    <th>Stock</th>
+                    <th>Source</th>
+                    <th>Prescription</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="inventory-table"></tbody>
+        </table>
+
+    </div>
+
+    <div class="inventory-pagination">
+
+        <button id="inventory-prev"
+                class="btn btn-secondary">
+            Previous
+        </button>
+
+        <span id="inventory-page-info"></span>
+
+        <button id="inventory-next"
+                class="btn btn-secondary">
+            Next
+        </button>
+
+    </div>
+
+</section>
+
+    </section>
+
+    <!-- ORDERS -->
+
+    <section id="orders" class="dashboard-section" hidden>
+
+    <section class="table-card">
+
+        <h2>Manage Orders</h2>
+
+        <div class="inventory-toolbar">
+
+            <input type="search"
+                   id="order-search"
+                   placeholder="Search order ID or customer...">
+
+            <select id="order-filter">
+                <option value="ALL">All Orders</option>
+            </select>
+
+            <button id="order-search-button"
+                    class="btn btn-primary">
+                Search
+            </button>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Items</th>
+                        <th>Amount</th>
+                        <th>Order Status</th>
+                        <th>Payment</th>
+                        <th>Refund</th>
+                        <th>Created At (UTC)</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="manage-orders-table"></tbody>
+
+            </table>
+
+        </div>
+
+        <div class="inventory-pagination">
+
+            <button id="order-prev"
+                    class="btn btn-secondary">
+                Previous
+            </button>
+
+            <span id="order-page-info"></span>
+
+            <button id="order-next"
+                    class="btn btn-secondary">
+                Next
+            </button>
+
+        </div>
+
+    </section>
+
+</section>
+
+    <!-- FINANCIAL ANALYTICS -->
+
+    <!-- FINANCIAL ANALYTICS -->
+
+<section id="finance" class="dashboard-section" hidden>
+
+    <div class="finance-heading">
+        <div>
+            <h2>Financial Performance</h2>
+            <p>All-time financial summary</p>
+        </div>
+
+        <span class="finance-test-badge">TEST MODE</span>
+    </div>
+
+    <div class="stats-grid">
+
+        <article class="stat-card approved-card">
+            <span>Gross Test Payments</span>
+            <h2 id="gross-payments">—</h2>
+        </article>
+
+        <article class="stat-card rejected-card">
+            <span>Processed Refunds</span>
+            <h2 id="processed-refunds">—</h2>
+        </article>
+
+        <article class="stat-card pending-card">
+            <span>Unresolved Refunds</span>
+            <h2 id="pending-refunds">—</h2>
+        </article>
+
+        <article class="stat-card approved-card">
+            <span>Net Test Collections</span>
+            <h2 id="net-collections">—</h2>
+        </article>
+
+        <article class="stat-card">
+            <span>Recognized Revenue</span>
+            <h2 id="recognized-revenue">—</h2>
+        </article>
+
+        <article class="stat-card">
+            <span>Cost of Goods Sold</span>
+            <h2 id="cost-of-goods">—</h2>
+        </article>
+
+        <article class="stat-card">
+            <span>Gross Profit</span>
+            <h2 id="gross-profit">—</h2>
+        </article>
+
+        <article class="stat-card">
+            <span>Operating Expenses</span>
+            <h2 id="operating-expenses">—</h2>
+        </article>
+
+        <article class="stat-card">
+            <span>Net Profit / Loss</span>
+            <h2 id="net-profit">—</h2>
+        </article>
+
+        <article class="stat-card">
+            <span>Net Profit Margin</span>
+            <h2 id="profit-margin">—</h2>
+        </article>
+
+        <article class="stat-card">
+            <span>Known Inventory Value</span>
+            <h2 id="inventory-value">—</h2>
+        </article>
+
+        <article class="stat-card">
+            <span>Recorded Expenses</span>
+            <h2 id="expense-count">—</h2>
+        </article>
+
+    </div>
+
+    <div id="financial-warning"
+         class="demo-banner"
+         role="status">
+        Loading financial information...
+    </div>
+
+    <p id="financial-updated" class="finance-muted"></p>
+
+    <!-- ADD EXPENSE -->
+
+    <section class="table-card finance-panel">
+
+        <h2>Record Operating Expense</h2>
+
+        <p class="finance-muted">
+            Record pharmacy operating costs for financial analysis.
+        </p>
+
+        <form id="expense-form" class="expense-form">
+
+            <div class="finance-field">
+
+                <label for="expense-category">Category</label>
+
+                <select id="expense-category" required>
+                    <option value="">Select category</option>
+                    <option value="RENT">Rent</option>
+                    <option value="SALARY">Salary</option>
+                    <option value="ELECTRICITY">Electricity</option>
+                    <option value="DELIVERY">Delivery</option>
+                    <option value="PACKAGING">Packaging</option>
+                    <option value="MAINTENANCE">Maintenance</option>
+                    <option value="SOFTWARE">Software</option>
+                    <option value="MARKETING">Marketing</option>
+                    <option value="OTHER">Other</option>
+                </select>
+
+            </div>
+
+            <div class="finance-field">
+
+                <label for="expense-amount">Amount (INR)</label>
+
+                <input id="expense-amount"
+                       type="number"
+                       min="0.01"
+                       max="1000000000"
+                       step="0.01"
+                       placeholder="0.00"
+                       required>
+
+            </div>
+
+            <div class="finance-field">
+
+                <label for="expense-date">Expense Date</label>
+
+                <input id="expense-date"
+                       type="date"
+                       required>
+
+            </div>
+
+            <div class="finance-field finance-full">
+
+                <label for="expense-description">
+                    Description
+                </label>
+
+                <textarea id="expense-description"
+                          minlength="5"
+                          maxlength="500"
+                          rows="3"
+                          placeholder="Enter expense details..."
+                          required></textarea>
+
+            </div>
+
+            <div class="finance-full">
+
+                <button type="submit"
+                        id="expense-submit"
+                        class="btn btn-primary">
+
+                    <i class="fa-solid fa-plus"></i>
+                    Record Expense
+
+                </button>
+
+            </div>
+
+        </form>
+
+        <div id="expense-message"
+             class="finance-message"
+             role="status"></div>
+
+    </section>
+
+    <!-- EXPENSE HISTORY -->
+
+    <section class="table-card finance-panel">
+
+        <div class="finance-heading">
+
+            <h2>Expense History</h2>
+
+            <button id="expense-refresh"
+                    class="btn btn-primary">
+
+                <i class="fa-solid fa-rotate"></i>
+                Refresh
+
+            </button>
+
+        </div>
+
+        <div class="finance-table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Date</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                        <th>Recorded By</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="expense-table">
+                    <tr>
+                        <td colspan="8">Loading expenses...</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="finance-pagination">
+
+            <button id="expense-prev"
+                    class="btn btn-primary"
+                    disabled>
+                Previous
+            </button>
+
+            <span id="expense-page-info">Page 1</span>
+
+            <button id="expense-next"
+                    class="btn btn-primary"
+                    disabled>
+                Next
+            </button>
+
+        </div>
+
+    </section>
+
+</section>
+
+<!-- PRESCRIPTIONS -->
+
+    <!-- PRESCRIPTIONS -->
+
+    <section id="prescriptions" class="dashboard-section" hidden>
+
+        <section class="table-card">
+
+            <h2>Prescription Monitoring</h2>
+
+            <div class="stat-card pending-card">
+                <span>Awaiting Pharmacist Review</span>
+                <h2 id="prescription-count">—</h2>
+            </div>
+
+            <p>
+                Prescription approval and rejection are handled
+                exclusively through the pharmacist portal.
+            </p>
+
+        </section>
+
+    </section>
+
+</main>
+
+<dialog id="inventory-dialog">
+
+    <form id="inventory-form">
+
+        <div class="modal-header">
+            <h2 id="inventory-dialog-title">
+                Manage Inventory
+            </h2>
+
+            <button type="button"
+                    id="inventory-close"
+                    class="close-button">
+                &times;
+            </button>
+        </div>
+
+        <div id="inventory-item-details"></div>
+
+        <div id="inventory-adjustment-fields">
+
+            <label for="adjustment-type">Adjustment Type</label>
+
+            <select id="adjustment-type">
+                <option value="RESTOCK">Restock</option>
+                <option value="CORRECTION">Correct Stock</option>
+            </select>
+
+            <label for="adjustment-quantity">Quantity</label>
+
+            <input type="number"
+                   id="adjustment-quantity"
+                   min="0"
+                   max="2147483647"
+                   step="1">
+
+            <p id="adjustment-preview"></p>
+
+            <label for="adjustment-reason">Reason</label>
+
+            <textarea id="adjustment-reason"
+                      minlength="5"
+                      maxlength="500"
+                      rows="3"></textarea>
+
+        </div>
+
+        <div id="purchase-cost-fields" hidden>
+
+            <label for="purchase-cost">
+                Purchase Cost Per Unit (₹)
+            </label>
+
+            <input type="number"
+                   id="purchase-cost"
+                   min="0"
+                   max="1000000"
+                   step="0.01">
+
+        </div>
+
+        <div id="inventory-history" hidden></div>
+
+        <div id="inventory-error" role="alert"></div>
+
+        <button type="submit"
+                id="inventory-save"
+                class="btn btn-primary">
+            Save Changes
+        </button>
+
+    </form>
+
+</dialog>
+
+<dialog id="order-dialog">
+
+    <div class="modal-header">
+
+        <h2 id="order-dialog-title">Order Details</h2>
+
+        <button type="button"
+                id="order-close"
+                class="close-button">
+            &times;
+        </button>
+
+    </div>
+
+    <div id="order-details"></div>
+
+    <form id="order-status-form" hidden>
+
+        <h3>Update Order Status</h3>
+
+        <label for="next-order-status">Next Status</label>
+
+        <input id="next-order-status" readonly>
+
+        <label for="order-notes">Notes</label>
+
+        <textarea id="order-notes"
+                  minlength="5"
+                  maxlength="500"
+                  rows="3"
+                  required
+                  placeholder="Enter status update details..."></textarea>
+
+        <button type="submit"
+                id="order-update-button"
+                class="btn btn-primary">
+            Update Status
+        </button>
+
+    </form>
+
+    <div id="order-error" role="alert"></div>
+
+</dialog>
+
+<script src="/static/js/admin-dashboard.js"></script>
+<script src="/static/js/admin-inventory.js"></script>
+<script src="/static/js/admin-orders.js"></script>
+<script src="/static/js/admin-financial.js"></script>
+
+</body>
+</html>

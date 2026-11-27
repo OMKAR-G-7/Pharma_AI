@@ -1,0 +1,151 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Agentic AI Pharma System — final-year B.Tech AI &amp; Data Science project (frontend demo).">
+  <title>Upload Prescription · Agentic AI Pharma System</title>
+  <link rel="icon" href="/static/assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/components.css">
+  <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+
+<body data-page="upload-prescription" data-portal="user" data-title="Upload Prescription">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content" id="main">
+
+        <div class="alert alert-info mb-2">
+
+          <i class="fa-solid fa-user-doctor"></i>
+
+          <div>
+
+            <strong>Pharmacist verification required.</strong>
+
+            Prescriptions are reviewed by an authorized
+            pharmacist. Uploading a prescription does not
+            automatically approve a medicine.
+
+          </div>
+
+        </div>
+        <div class="cols-2">
+          <section class="card">
+            <div class="card-head">
+              <h2>Upload a prescription</h2>
+            </div>
+
+            <div class="field mb-2">
+
+              <label for="rxProduct">
+                Select medicine requiring a prescription
+              </label>
+
+              <select id="rxProduct" disabled>
+
+                <option value="">
+                  Loading medicines...
+                </option>
+
+              </select>
+
+              <p class="text-sm text-muted" id="rxRequirement">
+                Checking your cart...
+              </p>
+
+            </div>
+
+
+
+            <div class="dropzone" id="dropzone" tabindex="0" role="button"
+              aria-label="Drag and drop a prescription here or press Enter to browse">
+              <div class="big"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+              <h3>Drag &amp; drop your prescription</h3>
+              <p class="text-muted mb-2">JPG, PNG or PDF · up to 5 MB</p>
+              <span class="btn btn-primary"><i class="fa-solid fa-folder-open"></i> Browse file</span>
+            </div>
+            <input type="file" id="fileInput"
+              accept="image/jpeg,image/png,image/webp,application/pdf,.jpg,.jpeg,.png,.pdf" hidden>
+            <div id="selected" hidden>
+              <div class="file-preview">
+                <div class="file-thumb" id="fileThumb"></div>
+                <div><strong id="fileName"></strong>
+                  <div class="text-muted text-sm mb-2" id="fileMeta"></div>
+                  <div class="flex gap-1 wrap"><button type="button" class="btn btn-outline btn-sm" id="replaceFile"><i
+                        class="fa-solid fa-arrows-rotate"></i> Replace</button><button type="button"
+                      class="btn btn-outline btn-sm" id="removeFile" style="color:var(--error)"><i
+                        class="fa-solid fa-trash"></i> Remove</button></div>
+                </div>
+              </div>
+
+              <div class="progress mb-2" id="uploadProg" hidden>
+                <div></div>
+              </div>
+              <button type="button" class="btn btn-primary btn-lg btn-block" id="uploadBtn"><i
+                  class="fa-solid fa-cloud-arrow-up"></i> Upload prescription</button>
+            </div>
+          </section>
+          <section class="card">
+            <h2>How review works</h2>
+            <div class="timeline">
+              <div class="tl done"><i class="fa-solid fa-check"></i> <span><strong>Uploaded</strong> — we have your
+                  file</span></div>
+              <div class="tl"><i class="fa-solid fa-magnifying-glass"></i> <span><strong>Under Review</strong> — the
+                  pharmacy team checks it</span></div>
+              <div class="tl"><i class="fa-solid fa-circle-check"></i> <span><strong>Approved</strong> — Rx items can be
+                  ordered</span></div>
+              <div class="tl"><i class="fa-solid fa-circle-xmark"></i> <span><strong>Rejected</strong> — a reason is
+                  shown to you</span></div>
+            </div>
+            <div class="divider"></div>
+            <p class="text-sm text-muted mb-0">Tip: use a clear, well-lit photo showing the doctor’s name, registration
+              number, date and signature.</p>
+          </section>
+        </div>
+        <section class="card">
+          <div class="card-head">
+            <h2>My prescriptions &amp; status</h2>
+          </div>
+          <div class="flex gap-2 wrap mb-2">
+
+    <button type="button"
+            class="btn btn-outline btn-sm"
+            id="refreshRx">
+        Refresh status
+    </button>
+
+    <a href="/user/chat"
+       class="btn btn-outline btn-sm">
+        Return to AI Assistant
+    </a>
+
+    <a href="/user/cart"
+       class="btn btn-outline btn-sm">
+        View Cart
+    </a>
+
+</div>
+
+
+          <div id="rxList"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/prescriptions.js"></script>
+</body>
+
+</html>

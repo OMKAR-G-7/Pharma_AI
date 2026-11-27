@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment & Order Review | PharmAgent</title>
+
+    <link rel="stylesheet" href="/static/css/checkout.css">
+</head>
+
+<body>
+
+<div class="checkout-container">
+
+    <!-- HEADER -->
+    <header class="checkout-header">
+
+        <a href="/user/cart" class="checkout-brand">
+            <span class="brand-icon">✚</span>
+            Pharm<span>Agent</span>
+        </a>
+
+        <div class="secure-checkout">
+            <span>🔒</span>
+            Secure Checkout
+        </div>
+
+    </header>
+
+
+    <!-- CHECKOUT PROGRESS -->
+    <nav class="checkout-progress" aria-label="Checkout progress">
+
+        <div class="progress-step completed">
+            <span class="step-number">✓</span>
+            <span>Cart</span>
+        </div>
+
+        <div class="progress-line completed"></div>
+
+        <div class="progress-step completed">
+            <span class="step-number">✓</span>
+            <span>Delivery</span>
+        </div>
+
+        <div class="progress-line completed"></div>
+
+        <div class="progress-step active">
+            <span class="step-number">3</span>
+            <span>Payment</span>
+        </div>
+
+    </nav>
+
+
+    <main>
+
+        <!-- PAGE INTRODUCTION -->
+<section class="checkout-intro">
+
+    <a
+        href="/checkout?cart_id={{ cart['cart_id'] }}"
+        class="back-link"
+    >
+        &larr; Back to Delivery
+    </a>
+
+    <div class="checkout-intro-content">
+        <span class="section-label">
+            FINAL STEP
+        </span>
+
+        <h1>Payment &amp; Order Review</h1>
+
+        <p>
+            Review your delivery address, medicine availability,
+            and prescription requirements before completing payment.
+        </p>
+    </div>
+
+</section>
+
+        <div class="payment-layout">
+
+            <!-- LEFT COLUMN -->
+            <div class="payment-main">
+
+                <!-- DELIVERY ADDRESS -->
+                <section class="checkout-card payment-section">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <span class="section-label">
+                                DELIVERY DETAILS
+                            </span>
+
+                            <h2>Delivery Address</h2>
+
+                            <p>
+                                Your order will be delivered to this address.
+                            </p>
+                        </div>
+
+                        <div class="card-icon">
+                            📍
+                        </div>
+
+                    </div>
+
+                    {% if delivery_address %}
+
+                    <div class="payment-address-box">
+
+                        <div class="payment-address-icon">
+                            ✓
+                        </div>
+
+                        <div>
+                            <strong>Selected Delivery Address</strong>
+
+                            <p>{{ delivery_address }}</p>
+                        </div>
+
+                    </div>
+
+                    {% else %}
+
+                    <div class="payment-alert warning">
+                        No delivery address is available.
+                        Please return to the delivery page
+                        and save your address.
+                    </div>
+
+                    {% endif %}
+
+                    <a
+                        href="/checkout?cart_id={{ cart['cart_id'] }}"
+                        class="payment-edit-link"
+                    >
+                        Change Delivery Address →
+                    </a>
+
+                </section>
+
+
+                <!-- MEDICINE VERIFICATION -->
+                <section class="checkout-card payment-section">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <span class="section-label">
+                                MEDICINE SAFETY
+                            </span>
+
+                            <h2>Order Verification</h2>
+
+                            <p>
+                                Inventory and prescription requirements
+                                must be verified before payment.
+                            </p>
+                        </div>
+
+                        <div class="card-icon">
+                            🛡️
+                        </div>
+
+                    </div>
+
+                    {% if validation["payment_decision"] == "PAYMENT_ALLOWED" %}
+
+    {% if validation["pending_prescription_review"] %}
+
+    <div class="payment-alert warning">
+        Your prescription has been submitted.
+        You may complete payment now.
+
+        Your order will remain on hold until pharmacist approval
+        and final dispensing verification.
+
+        If your prescription is rejected, a full refund will be initiated.
+    </div>
+
+    {% else %}
+
+    <div class="payment-alert success">
+        Your order is eligible for payment.
+    </div>
+
+    {% endif %}
+
+{% else %}
+
+<div class="payment-alert warning">
+    {{ validation["payment_message"] }}
+</div>
+
+{% endif %}
+
+
+                    <div class="verification-list">
+
+                        {% for item in validation["items"] %}
+
+                        <div class="verification-item">
+
+                            <div class="verification-item-header">
+
+                                <strong>
+                                    {{ item["product_name"] }}
+                                </strong>
+
+                                {% if item["item_validation"] == "VALID" %}
+
+                                <span class="status-badge success">
+                                    Verified
+                                </span>
+
+                                {% else %}
+
+                                <span class="status-badge warning">
+                                    Review Required
+                                </span>
+
+                                {% endif %}
+
+                            </div>
+
+                            <div class="verification-details">
+
+                                <div>
+                                    <span>Inventory</span>
+
+                                    <strong>
+                                        {{ item["inventory_status"] }}
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    <span>Prescription</span>
+
+                                    <strong>
+                                        {{ item["prescription_status"] }}
+                                    </strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        {% endfor %}
+
+
+<!-- MODERN PRESCRIPTION MANAGEMENT -->
+{% for item in validation["items"] %}
+
+{% if item["prescription_status"] == "TRUE" %}
+
+{% set rx_status = item["prescription_verification_status"] or "MISSING" %}
+
+<div class="rx-card">
+
+    <div class="rx-card-header">
+        <div class="rx-header-icon">
+            <i class="fa-solid fa-file-medical"></i>
+        </div>
+
+        <div class="rx-header-content">
+            <h3>Prescription Verification</h3>
+            <p>{{ item["product_name"] }}</p>
+        </div>
+
+        <span class="rx-status-badge rx-status-{{ rx_status | lower }}">
+            {{ rx_status | replace("_", " ") }}
+        </span>
+    </div>
+
+    <div class="rx-status-info" role="status">
+
+        {% if rx_status == "ELIGIBLE" %}
+
+        <i class="fa-solid fa-circle-check"></i>
+        <span>
+            Prescription eligibility verified.
+            Final dispensing verification is still required.
+        </span>
+
+        {% elif rx_status in ["SUBMITTED", "PENDING", "UNDER_REVIEW", "PENDING_REVIEW"] %}
+
+        <i class="fa-solid fa-clock"></i>
+        <span>
+            Your prescription has been submitted and is awaiting pharmacist review.
+        </span>
+
+        {% elif rx_status == "REJECTED" %}
+
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span>
+            Your previous prescription was rejected.
+            Please upload a corrected prescription.
+        </span>
+
+        {% elif rx_status == "EXPIRED" %}
+
+        <i class="fa-solid fa-calendar-xmark"></i>
+        <span>
+            Your prescription has expired.
+            Please upload a current prescription.
+        </span>
+
+        {% elif rx_status == "INSUFFICIENT_QUANTITY" %}
+
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span>
+            Your prescription does not authorize the requested quantity.
+            Please upload an appropriate prescription.
+        </span>
+
+        {% else %}
+
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>
+            This medicine requires a valid prescription before dispensing.
+        </span>
+
+        {% endif %}
+
+    </div>
+
+    {% if rx_status in [
+        "MISSING",
+        "REJECTED",
+        "EXPIRED",
+        "INSUFFICIENT_QUANTITY"
+    ] %}
+
+    <form
+        class="prescription-upload-form rx-upload-form"
+        action="/prescriptions/upload"
+        method="POST"
+        enctype="multipart/form-data"
+    >
+
+        <input
+            type="hidden"
+            name="product_id"
+            value="{{ item['product_id'] }}"
+        >
+
+        <input
+            type="hidden"
+            name="cart_id"
+            value="{{ cart['cart_id'] }}"
+        >
+
+        <label class="rx-dropzone">
+
+            <input
+                class="rx-file-input"
+                type="file"
+                name="file"
+                accept=".pdf,.jpg,.jpeg,.png"
+                required
+            >
+
+            <span class="rx-upload-icon">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+            </span>
+
+            <strong>Click to browse or drag your prescription here</strong>
+
+            <small>PDF, JPG or PNG • Maximum 5 MB</small>
+
+        </label>
+
+        <div class="rx-selected-file" hidden>
+            <i class="fa-solid fa-file-lines"></i>
+            <span class="rx-file-name"></span>
+            <span class="rx-file-size"></span>
+        </div>
+
+        <div class="rx-progress" hidden>
+            <div class="rx-progress-bar"></div>
+        </div>
+
+        <button type="submit" class="rx-upload-button">
+            <i class="fa-solid fa-arrow-up-from-bracket"></i>
+            <span>Submit Prescription</span>
+        </button>
+
+        <p
+            class="prescription-upload-message rx-upload-message"
+            role="status"
+            aria-live="polite"
+        ></p>
+
+    </form>
+
+    {% endif %}
+
+    <div class="rx-security-note">
+        <i class="fa-solid fa-lock"></i>
+        Prescription documents are reviewed by authorized pharmacy personnel.
+    </div>
+
+</div>
+
+{% endif %}
+
+{% endfor %}
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- RIGHT COLUMN -->
+            <aside class="checkout-card payment-summary">
+
+                <span class="section-label">
+                    YOUR ORDER
+                </span>
+
+                <h2>Order Summary</h2>
+
+                <p class="payment-summary-subtitle">
+                    Review your items before payment.
+                </p>
+
+
+                <!-- ORDER ITEMS -->
+                <div class="payment-order-items">
+
+                    {% for item in cart["items"] %}
+
+                    <div class="payment-order-item">
+
+                        <div class="payment-medicine-icon">
+                            💊
+                        </div>
+
+                        <div class="payment-medicine-info">
+
+                            <strong>
+                                {{ item["product_name"] }}
+                            </strong>
+
+                            <span>
+                                Quantity: {{ item["quantity"] }}
+                            </span>
+
+                        </div>
+
+                        <strong class="payment-item-price">
+                            ₹{{ "%.2f"|format(item["subtotal"]) }}
+                        </strong>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- TOTAL -->
+                <div class="payment-total-section">
+
+                    <div class="payment-total-row">
+
+                        <span>Medicine Total</span>
+
+                        <strong>
+                            ₹{{ "%.2f"|format(cart["total_amount"]) }}
+                        </strong>
+
+                    </div>
+
+                    <div class="payment-total-row grand-total">
+
+                        <span>Total Amount</span>
+
+                        <strong>
+                            ₹{{ "%.2f"|format(cart["total_amount"]) }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PAYMENT ACTION -->
+                {% if validation["payment_decision"] == "PAYMENT_ALLOWED"
+                      and delivery_address %}
+
+                <button
+                    type="button"
+                    id="pay-button"
+                    class="continue-btn payment-action-btn"
+                >
+                    <span>
+                        Pay ₹{{ "%.2f"|format(cart["total_amount"]) }}
+                    </span>
+
+                    <span>→</span>
+                </button>
+
+                {% else %}
+
+                <button
+                    type="button"
+                    id="pay-button"
+                    class="continue-btn payment-action-btn"
+                    disabled
+                >
+                    <span>Payment Unavailable</span>
+                </button>
+
+                {% endif %}
+
+
+                <p
+                    id="payment-message"
+                    class="location-message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+
+                <div class="payment-security">
+
+                    <div>🔒 Secure payment processing</div>
+
+                    <div>🛡️ Medicine verification required</div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="checkout-footer">
+
+        <p>
+            © PharmAgent · Your health, our priority.
+        </p>
+
+        <p>
+            Secure checkout experience
+        </p>
+
+    </footer>
+
+</div>
+
+
+<!-- Prescription upload must work even when payment is blocked -->
+<script src="/static/js/prescription-upload.js?v=3"></script>
+<!-- Payment scripts load only when checkout is eligible -->
+{% if validation["payment_decision"] == "PAYMENT_ALLOWED"
+      and delivery_address %}
+
+<script type="application/json" id="checkout-snapshot">
+    {{ checkout_snapshot | tojson }}
+</script>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="/static/js/payment.js?v=3"></script>
+<script src="/static/js/checkout.js?v=11"></script>
+
+{% endif %}
+
+</body>
+</html>

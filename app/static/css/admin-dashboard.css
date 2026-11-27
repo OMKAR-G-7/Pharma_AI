@@ -1,0 +1,465 @@
+.demo-banner {
+    background: #fff7ed;
+    color: #9a3412;
+    border: 1px solid #fed7aa;
+    padding: 15px 18px;
+    border-radius: 9px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 25px;
+}
+
+.analytics-grid h2,
+.table-card h2 {
+    font-size: 19px;
+    margin: 0 0 24px;
+}
+
+.distribution-item {
+    margin-bottom: 20px;
+}
+
+.distribution-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.progress-track {
+    height: 10px;
+    border-radius: 20px;
+    background: #e2e8f0;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #0f766e;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.stat-card h2 {
+    font-size: clamp(20px, 2vw, 30px);
+    overflow-wrap: anywhere;
+}
+
+.status-pill {
+    display: inline-block;
+    background: #e2e8f0;
+    color: #334155;
+    padding: 6px 10px;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status-pill.PROCESSING,
+.status-pill.COMPLETED,
+.status-pill.PAID {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-pill.PENDING,
+.status-pill.PENDING_PRESCRIPTION_REVIEW,
+.status-pill.READY_FOR_FULFILLMENT,
+.status-pill.LOW_STOCK {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-pill.PAYMENT_INIT_FAILED,
+.status-pill.PAYMENT_REVIEW_REQUIRED,
+.status-pill.FULFILLMENT_REVIEW_REQUIRED,
+.status-pill.OUT_OF_STOCK {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-pill.REFUNDED,
+.status-pill.REFUND_PENDING,
+.status-pill.REFUND_INITIATED {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+@media (max-width: 900px) {
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.inventory-management {
+    margin-top: 24px;
+}
+
+.inventory-toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.inventory-toolbar input {
+    flex: 2;
+    min-width: 220px;
+}
+
+.inventory-toolbar select {
+    flex: 1;
+    min-width: 160px;
+}
+
+.inventory-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 24px;
+    font-size: 14px;
+}
+
+.inventory-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.inventory-actions button {
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+.status-pill.AVAILABLE {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-pill.UNKNOWN {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+#inventory-item-details {
+    background: #f8fafc;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    white-space: pre-line;
+    line-height: 1.7;
+}
+
+#inventory-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 16px 0 8px;
+}
+
+#inventory-save {
+    width: 100%;
+    margin-top: 20px;
+}
+
+#inventory-error {
+    color: #dc2626;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+#adjustment-preview {
+    color: #0f766e;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.history-record {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 15px 0;
+    white-space: pre-line;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+#inventory-page-info {
+    color: #64748b;
+}
+
+
+#order-dialog {
+    width: min(850px, 92vw);
+    max-height: 85vh;
+    overflow-y: auto;
+    border: none;
+    border-radius: 14px;
+    padding: 28px;
+}
+
+#order-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.6);
+}
+
+.order-detail-section {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 18px;
+    margin: 16px 0;
+}
+
+.order-detail-section h3 {
+    font-size: 16px;
+    color: #0f766e;
+    margin-bottom: 14px;
+}
+
+.order-detail-record {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.8;
+    font-size: 14px;
+    padding: 10px 0;
+}
+
+.order-detail-record + .order-detail-record {
+    border-top: 1px solid #e2e8f0;
+}
+
+#order-status-form {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 20px;
+}
+
+#order-status-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 15px 0 8px;
+}
+
+#order-update-button {
+    width: 100%;
+    margin-top: 20px;
+}
+
+#order-error {
+    color: #dc2626;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.status-pill.PACKED,
+.status-pill.DISPATCHED {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status-pill.DELIVERED,
+.status-pill.SUCCESS,
+.status-pill.APPROVED {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-pill.FAILED,
+.status-pill.REJECTED {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+#order-page-info {
+    color: #64748b;
+}
+
+
+/* ==========================================
+   FINANCIAL MANAGEMENT
+========================================== */
+
+.finance-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.finance-heading h2 {
+    margin: 0;
+}
+
+.finance-heading p,
+.finance-muted {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.finance-test-badge {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.finance-panel {
+    margin-top: 24px;
+}
+
+.expense-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.finance-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.finance-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.finance-field input,
+.finance-field select,
+.finance-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #ffffff;
+    color: #0f172a;
+}
+
+.finance-field input:focus,
+.finance-field select:focus,
+.finance-field textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.finance-field textarea {
+    resize: vertical;
+}
+
+.finance-full {
+    grid-column: 1 / -1;
+}
+
+.finance-message {
+    color: #15803d;
+    font-size: 14px;
+    margin-top: 14px;
+}
+
+.finance-message.error {
+    color: #dc2626;
+}
+
+.finance-positive {
+    color: #15803d !important;
+}
+
+.finance-negative {
+    color: #dc2626 !important;
+}
+
+.finance-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.finance-table-wrapper table {
+    width: 100%;
+    min-width: 850px;
+}
+
+.finance-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.expense-void-button {
+    padding: 7px 14px;
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: #b91c1c;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.expense-void-button:hover {
+    background: #fee2e2;
+}
+
+.expense-void-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.status-pill.ACTIVE {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-pill.VOIDED {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+#financial-warning {
+    line-height: 1.7;
+}
+
+#financial-updated {
+    text-align: right;
+}
+
+@media (max-width: 900px) {
+
+    .expense-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    .expense-form {
+        grid-template-columns: 1fr;
+    }
+
+    .finance-pagination {
+        justify-content: center;
+    }
+}

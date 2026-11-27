@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pharmacist Dashboard | PharmAgent</title>
+
+    <link rel="stylesheet" href="/static/css/pharmacist.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <i class="fa-solid fa-staff-snake"></i>
+        PharmAgent
+    </div>
+
+    <div class="portal-label">PHARMACIST PORTAL</div>
+
+    <nav>
+        <button class="nav-item active" data-status="PENDING">
+            <i class="fa-solid fa-clock"></i>
+            Pending Reviews
+        </button>
+
+        <button class="nav-item" data-status="APPROVED">
+            <i class="fa-solid fa-circle-check"></i>
+            Approved
+        </button>
+
+        <button class="nav-item" data-status="REJECTED">
+            <i class="fa-solid fa-circle-xmark"></i>
+            Rejected
+        </button>
+
+        <button class="nav-item" data-status="ALL">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            Review History
+        </button>
+    </nav>
+
+    <button id="logout-button" class="logout-button">
+    <i class="fa-solid fa-right-from-bracket"></i>
+    Logout
+</button>
+
+    <div class="sidebar-footer">
+        <i class="fa-solid fa-shield-halved"></i>
+        Authorized pharmacist access
+    </div>
+
+</aside>
+
+<main class="main-content">
+
+    <header class="page-header">
+        <div>
+            <h1>Pharmacist Dashboard</h1>
+            <p>Manage prescription verification and patient safety.</p>
+        </div>
+
+        <button id="refresh-button" class="btn btn-primary">
+            <i class="fa-solid fa-rotate"></i>
+            Refresh
+        </button>
+    </header>
+
+    <section class="stats-grid">
+
+        <article class="stat-card">
+            <span>Total Submissions</span>
+            <h2 id="stat-total">—</h2>
+        </article>
+
+        <article class="stat-card pending-card">
+            <span>Pending Reviews</span>
+            <h2 id="stat-pending">—</h2>
+        </article>
+
+        <article class="stat-card approved-card">
+            <span>Approved</span>
+            <h2 id="stat-approved">—</h2>
+        </article>
+
+        <article class="stat-card rejected-card">
+            <span>Rejected</span>
+            <h2 id="stat-rejected">—</h2>
+        </article>
+
+    </section>
+
+    <div id="notification" role="status" hidden></div>
+
+    <section class="table-card">
+
+        <div class="table-header">
+
+            <h2 id="section-title">Pending Reviews</h2>
+
+            <input
+                id="search-input"
+                type="search"
+                placeholder="Search patient or medicine..."
+                aria-label="Search prescriptions"
+            >
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient</th>
+                        <th>Medicine</th>
+                        <th>Submitted</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="prescription-table"></tbody>
+
+            </table>
+
+        </div>
+
+        <div id="empty-state" hidden>
+            No prescriptions found.
+        </div>
+
+    </section>
+
+</main>
+
+<dialog id="review-dialog">
+
+    <form id="review-form">
+
+        <div class="modal-header">
+            <h2>Review Prescription</h2>
+            <button type="button" id="close-dialog"
+                    class="close-button" aria-label="Close">
+                &times;
+            </button>
+        </div>
+
+        <div id="review-details"></div>
+
+        <a id="document-link"
+           class="btn btn-secondary"
+           target="_blank"
+           rel="noopener noreferrer">
+            <i class="fa-solid fa-file-medical"></i>
+            View Prescription Document
+        </a>
+
+        <label for="decision">Review Decision</label>
+
+        <select id="decision" required>
+            <option value="">Select decision</option>
+            <option value="APPROVED">Approve</option>
+            <option value="REJECTED">Reject</option>
+        </select>
+
+        <div id="approval-fields" hidden>
+
+            <label for="valid-until">Prescription Valid Until</label>
+            <input type="date" id="valid-until">
+
+            <label for="authorized-quantity">Authorized Quantity</label>
+            <input type="number"
+                   id="authorized-quantity"
+                   min="1"
+                   step="1">
+
+        </div>
+
+        <label for="review-notes">Review Notes</label>
+
+        <textarea id="review-notes"
+                  minlength="5"
+                  maxlength="1000"
+                  rows="4"
+                  required></textarea>
+
+        <div id="review-error" role="alert"></div>
+
+        <button type="submit"
+                id="submit-review"
+                class="btn btn-primary">
+            Submit Review
+        </button>
+
+    </form>
+
+</dialog>
+
+<script src="/static/js/pharmacist.js"></script>
+
+</body>
+</html>

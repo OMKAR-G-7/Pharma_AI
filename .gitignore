@@ -1,0 +1,54 @@
+# Environment and credentials
+.env
+.env.*
+!.env.example
+
+# Python environment
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local IDE configuration
+.vscode/
+
+# Database and customer information
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqbpro
+
+data/backups/
+data/invoices/
+data/prescriptions/
+data/regulatory_db/
+data/whisper_models/
+
+data/*.xlsx
+data/*.csv
+
+# Development backups
+*.bak
+*.backup.js
+*.backup.css
+*.backup.html
+
+# Temporary development files
+*.log
+/*.txt
+!/requirements.txt
+
+# Local documents and screenshots
+/*.pdf
+/*.png
+/*.zip
+
+# Duplicate project directory
+/agentic-ai-pharma-system_/
+
+!/requirements-lock.txt
+/commands

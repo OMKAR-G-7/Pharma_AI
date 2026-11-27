@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Agentic AI Pharma System — final-year B.Tech AI &amp; Data Science project (frontend demo).">
+<title>Profile · Agentic AI Pharma System</title>
+<link rel="icon" href="/static/assets/icons/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="/static/css/style.css">
+<link rel="stylesheet" href="/static/css/components.css">
+<link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body data-page="profile" data-portal="user" data-title="Profile">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <div class="app-main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content" id="main">
+
+<div class="prof-grid">
+
+    <section class="card">
+
+        <h2>Personal details</h2>
+
+        <form id="profileForm">
+
+            <div class="field">
+                <label for="p_name">Full name</label>
+                <input type="text"
+                       id="p_name"
+                       minlength="2"
+                       maxlength="100"
+                       required>
+            </div>
+
+            <div class="field">
+                <label for="p_email">Email</label>
+                <input type="email"
+                       id="p_email"
+                       disabled>
+            </div>
+
+            <div class="field">
+                <label for="p_phone">Mobile number</label>
+                <input type="tel"
+                       id="p_phone"
+                       maxlength="15"
+                       required>
+            </div>
+
+            <div class="field">
+                <label for="p_line">Delivery address</label>
+
+                <textarea id="p_line"
+                          rows="4"
+                          minlength="10"
+                          maxlength="500"
+                          placeholder="House, street, city, state and PIN code"
+                          required></textarea>
+            </div>
+
+            <button class="btn btn-primary"
+                    id="saveProfile"
+                    type="submit"
+                    disabled>
+
+                <i class="fa-solid fa-floppy-disk"></i>
+                Save changes
+
+            </button>
+
+        </form>
+
+    </section>
+
+    <div>
+
+        <section class="card mb-2">
+
+            <h2>Account summary</h2>
+
+            <dl class="kv">
+
+                <dt>Member since</dt>
+                <dd id="memberSince">Loading...</dd>
+
+                <dt>Orders</dt>
+                <dd id="pOrders">—</dd>
+
+                <dt>Prescriptions</dt>
+                <dd id="pRx">—</dd>
+
+            </dl>
+
+        </section>
+
+        <section class="card">
+
+            <h2>Account activity</h2>
+
+            <div class="flex gap-2 wrap">
+
+                <a href="/user/orders"
+                   class="btn btn-outline">
+                    My Orders
+                </a>
+
+                <a href="/user/upload-prescription"
+                   class="btn btn-outline">
+                    My Prescriptions
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+    </main>
+  </div>
+</div>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/profile.js"></script>
+</body>
+</html>

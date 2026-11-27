@@ -1,0 +1,1487 @@
+/* ==========================================
+   PHARMAGENT CHECKOUT 2.0
+   Modern Healthcare Checkout Interface
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #16866b;
+    --primary-dark: #106b55;
+    --primary-light: #e7f6ef;
+
+    --background: #f5faf8;
+    --surface: #ffffff;
+
+    --text: #18352d;
+    --text-secondary: #64756e;
+    --border: #e2ebe6;
+
+    --success: #16866b;
+    --warning: #b7791f;
+    --danger: #dc3545;
+
+    --radius: 18px;
+
+    --shadow: 0 8px 30px rgba(23, 71, 54, 0.055);
+    --shadow-hover: 0 12px 35px rgba(23, 71, 54, 0.09);
+}
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* MAIN CONTAINER */
+
+.checkout-container {
+    max-width: 1320px;
+    margin: auto;
+    padding: 0 32px;
+}
+
+/* HEADER */
+
+.checkout-header {
+    height: 88px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.checkout-brand {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.checkout-brand > span:last-child {
+    color: var(--primary);
+    margin-left: -8px;
+}
+
+.brand-icon {
+    width: 37px;
+    height: 37px;
+    background: var(--primary);
+    color: white;
+    border-radius: 11px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    margin-right: 4px;
+}
+
+.secure-checkout {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+/* PROGRESS INDICATOR */
+
+.checkout-progress {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin: 38px auto 48px;
+}
+
+.progress-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #9aa9a2;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.step-number {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #e9efec;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.progress-step.completed,
+.progress-step.active {
+    color: var(--primary);
+}
+
+.progress-step.completed .step-number {
+    background: var(--primary);
+    color: white;
+}
+
+.progress-step.active .step-number {
+    background: var(--primary-light);
+    border: 2px solid var(--primary);
+    color: var(--primary);
+}
+
+.progress-line {
+    width: 80px;
+    height: 2px;
+    background: #dce7e1;
+}
+
+.progress-line.completed {
+    background: var(--primary);
+}
+
+/* PAGE INTRODUCTION */
+
+.checkout-intro {
+    margin-bottom: 32px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 22px;
+    transition: color 0.2s;
+}
+
+.back-link:hover {
+    color: var(--primary);
+}
+
+.intro-badge {
+    display: table;
+    padding: 6px 12px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+}
+
+.checkout-intro h1 {
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 800;
+    letter-spacing: -1.4px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.checkout-intro p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    max-width: 650px;
+}
+
+/* DELIVERY LAYOUT */
+
+.delivery-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(350px, 0.8fr);
+    gap: 24px;
+    align-items: start;
+}
+
+/* CARDS */
+
+.checkout-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.section-label {
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.card-heading h2 {
+    font-size: 20px;
+    font-weight: 750;
+    letter-spacing: -0.6px;
+    margin-bottom: 8px;
+}
+
+.card-heading p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.card-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    background: var(--primary-light);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+/* LOCATION SEARCH */
+
+.location-search {
+    position: relative;
+    margin-bottom: 14px;
+    z-index: 1000;
+}
+
+.search-input-wrapper {
+    position: relative;
+}
+
+.search-icon {
+    position: absolute;
+    left: 17px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary);
+    font-size: 25px;
+    pointer-events: none;
+}
+
+#address-search {
+    width: 100%;
+    height: 52px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 0 16px 0 48px;
+    background: #fbfdfc;
+    outline: none;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+#address-search:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(22, 134, 107, 0.09);
+}
+
+#address-suggestions {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    max-height: 260px;
+    overflow-y: auto;
+    z-index: 2000;
+}
+
+#address-suggestions:empty {
+    display: none;
+}
+
+/* CURRENT LOCATION */
+
+.current-location-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    border: none;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 11px 16px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    transition: 0.2s;
+}
+
+.current-location-btn:hover {
+    background: #d7f0e3;
+}
+
+.current-location-btn span {
+    font-size: 18px;
+}
+
+/* MAP */
+
+.map-wrapper {
+    position: relative;
+    border-radius: 13px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+#location-map {
+    width: 100%;
+    height: 390px;
+    z-index: 1;
+    background: #e9f1eb;
+}
+
+.map-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 15px;
+    transform: translateX(-50%);
+    z-index: 500;
+    background: rgba(255, 255, 255, 0.96);
+    padding: 10px 15px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* SELECTED ADDRESS */
+
+.selected-address-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-top: 20px;
+    background: #f4faf6;
+    border: 1px solid #dcefe4;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.selected-address-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.selected-address-content {
+    min-width: 0;
+}
+
+.selected-address-content span {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: 0.8px;
+    margin-bottom: 5px;
+}
+
+.selected-address-content p {
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* ADDRESS FIELDS */
+
+.address-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.required {
+    color: var(--danger);
+}
+
+.optional {
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.form-group input {
+    width: 100%;
+    height: 49px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    font-size: 13px;
+    background: #fbfdfc;
+    transition: 0.2s;
+}
+
+.form-group input:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(22, 134, 107, 0.08);
+}
+
+.form-group small {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 10px;
+    margin-top: 7px;
+}
+
+/* DELIVERY INFO */
+
+.delivery-info {
+    display: flex;
+    gap: 12px;
+    background: #f1f9f4;
+    padding: 16px;
+    border-radius: 11px;
+    margin-top: 26px;
+}
+
+.info-icon {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.delivery-info strong {
+    font-size: 12px;
+}
+
+.delivery-info p {
+    color: var(--text-secondary);
+    font-size: 11px;
+    margin-top: 4px;
+    line-height: 1.7;
+}
+
+/* ORDER PREVIEW */
+
+.order-preview {
+    margin-top: 28px;
+    padding-top: 23px;
+    border-top: 1px solid var(--border);
+}
+
+.preview-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.preview-heading h3 {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.preview-heading > span {
+    background: #f0f5f2;
+    color: var(--text-secondary);
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.preview-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+}
+
+.preview-row span {
+    color: var(--text-secondary);
+}
+
+.preview-row strong {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.preview-note {
+    margin-top: 13px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+/* CONTINUE BUTTON */
+
+.continue-btn {
+    width: 100%;
+    height: 54px;
+    margin-top: 27px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    transition: 0.2s;
+}
+
+.continue-btn:hover:not(:disabled) {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(22, 134, 107, 0.2);
+}
+
+.continue-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* LOCATION MESSAGE */
+
+.location-message {
+    margin-top: 15px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.location-message:empty {
+    display: none;
+}
+
+.security-note {
+    margin-top: 18px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+/* FOOTER */
+
+.checkout-footer {
+    margin-top: 70px;
+    padding: 25px 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+    .delivery-layout {
+        grid-template-columns: 1fr;
+    }
+
+    #location-map {
+        height: 370px;
+    }
+}
+
+@media (max-width: 640px) {
+    .checkout-container {
+        padding: 0 16px;
+    }
+
+    .checkout-header {
+        height: 72px;
+    }
+
+    .checkout-brand {
+        font-size: 21px;
+    }
+
+    .secure-checkout {
+        font-size: 11px;
+    }
+
+    .checkout-progress {
+        gap: 9px;
+        margin: 27px auto 35px;
+    }
+
+    .progress-step {
+        gap: 6px;
+        font-size: 11px;
+    }
+
+    .step-number {
+        width: 28px;
+        height: 28px;
+    }
+
+    .progress-line {
+        width: 25px;
+    }
+
+    .checkout-intro h1 {
+        font-size: 28px;
+    }
+
+    .checkout-card {
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    .card-heading h2 {
+        font-size: 18px;
+    }
+
+    #location-map {
+        height: 300px;
+    }
+
+    .map-hint {
+        font-size: 9px;
+        padding: 8px;
+        max-width: 92%;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .checkout-footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin-top: 45px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+
+/* ==========================================
+   PHARMAGENT CHECKOUT 2.0
+   PAYMENT & ORDER REVIEW PAGE
+========================================== */
+
+/* PAYMENT PAGE LAYOUT */
+
+.payment-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.payment-main {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+.payment-section {
+    width: 100%;
+}
+
+/* DELIVERY ADDRESS */
+
+.payment-address-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 20px;
+    background: #f0faf4;
+    border: 1px solid #d6eddf;
+    border-radius: 12px;
+}
+
+.payment-address-icon {
+    width: 34px;
+    height: 34px;
+    background: var(--primary);
+    color: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-weight: 800;
+}
+
+.payment-address-box strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.payment-address-box p {
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.payment-edit-link {
+    display: inline-flex;
+    margin-top: 18px;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.payment-edit-link:hover {
+    text-decoration: underline;
+}
+
+/* PAYMENT ALERTS */
+
+.payment-alert {
+    padding: 16px 18px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.payment-alert.success {
+    background: #eaf8ef;
+    border: 1px solid #c8e9d4;
+    color: #13734f;
+}
+
+.payment-alert.warning {
+    background: #fff8e8;
+    border: 1px solid #f0dfb5;
+    color: #96620e;
+}
+
+.payment-alert.error {
+    background: #fff0f0;
+    border: 1px solid #f0cccc;
+    color: #b42332;
+}
+
+/* MEDICINE VERIFICATION */
+
+.verification-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.verification-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 17px;
+    background: #fcfefd;
+}
+
+.verification-item-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.verification-item-header strong {
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.status-badge.success {
+    background: #e4f6ec;
+    color: #13734f;
+}
+
+.status-badge.warning {
+    background: #fff3d8;
+    color: #96620e;
+}
+
+.verification-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.verification-details > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.verification-details span {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.verification-details strong {
+    color: var(--text);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+/* ORDER SUMMARY */
+
+.payment-summary {
+    position: sticky;
+    top: 24px;
+}
+
+.payment-summary h2 {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    margin-bottom: 7px;
+}
+
+.payment-summary-subtitle {
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-bottom: 26px;
+}
+
+.payment-order-items {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.payment-order-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.payment-medicine-icon {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: var(--primary-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+}
+
+.payment-medicine-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.payment-medicine-info strong {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.payment-medicine-info span {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.payment-item-price {
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* ORDER TOTAL */
+
+.payment-total-section {
+    padding-top: 24px;
+}
+
+.payment-total-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 17px;
+    font-size: 12px;
+}
+
+.payment-total-row span {
+    color: var(--text-secondary);
+}
+
+.payment-total-row strong {
+    font-weight: 700;
+}
+
+.payment-total-row.grand-total {
+    border-top: 1px dashed var(--border);
+    padding-top: 20px;
+    margin-top: 18px;
+    margin-bottom: 0;
+}
+
+.payment-total-row.grand-total span {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.payment-total-row.grand-total strong {
+    color: var(--primary);
+    font-size: 23px;
+    font-weight: 800;
+}
+
+/* PAYMENT BUTTON */
+
+.payment-action-btn {
+    margin-top: 28px;
+}
+
+.payment-action-btn:disabled {
+    background: #a9b8b0;
+    color: #ffffff;
+    box-shadow: none;
+    transform: none;
+}
+
+/* PAYMENT SECURITY */
+
+.payment-security {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    margin-top: 23px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+/* ==========================================
+   RESPONSIVE PAYMENT PAGE
+========================================== */
+
+@media (max-width: 1000px) {
+    .payment-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-summary {
+        position: static;
+    }
+}
+
+@media (max-width: 640px) {
+    .payment-layout {
+        gap: 18px;
+    }
+
+    .payment-main {
+        gap: 18px;
+    }
+
+    .payment-address-box {
+        padding: 16px;
+    }
+
+    .verification-item-header {
+        flex-wrap: wrap;
+    }
+
+    .verification-details {
+        gap: 10px;
+    }
+
+    .payment-summary h2 {
+        font-size: 19px;
+    }
+
+    .payment-total-row.grand-total strong {
+        font-size: 21px;
+    }
+}
+
+
+/* ==========================================
+   PHARMAGENT CHECKOUT
+   DESKTOP TWO-COLUMN LAYOUT FIX
+========================================== */
+
+/* ==========================================
+   PHARMAGENT RESPONSIVE TWO-COLUMN FIX
+========================================== */
+
+/* Desktop and larger tablets */
+@media (min-width: 769px) {
+
+    .checkout-container {
+        width: 100%;
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+
+    .delivery-layout {
+        display: grid !important;
+
+        grid-template-columns:
+            minmax(0, 1.15fr)
+            minmax(300px, 0.85fr) !important;
+
+        gap: 20px;
+        align-items: start;
+    }
+
+    .map-card,
+    .address-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #location-map {
+        width: 100%;
+        height: 390px;
+    }
+
+    .address-card {
+        position: sticky;
+        top: 20px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+    .delivery-layout {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 20px;
+    }
+
+    .address-card {
+        position: static;
+    }
+
+    #location-map {
+        height: 320px;
+    }
+}
+
+/* =========================================
+   PHARMAGENT — PRESCRIPTION VERIFICATION
+========================================= */
+
+.rx-card {
+    margin-top: 24px;
+    padding: 24px;
+    border: 1px solid #dcebe5;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #ffffff, #f7fcfa);
+    box-shadow: 0 8px 28px rgba(15, 65, 49, 0.05);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.rx-card:hover {
+    box-shadow: 0 12px 35px rgba(15, 65, 49, 0.09);
+}
+
+/* HEADER */
+
+.rx-card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.rx-header-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: #e2f5ed;
+    color: #078565;
+    font-size: 21px;
+}
+
+.rx-header-content {
+    flex: 1;
+    min-width: 180px;
+}
+
+.rx-header-content h3 {
+    margin: 0 0 5px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #173c31;
+}
+
+.rx-header-content p {
+    margin: 0;
+    color: #667d74;
+    font-size: 13px;
+}
+
+/* STATUS BADGE */
+
+.rx-status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    background: #fff3d9;
+    color: #a66500;
+}
+
+.rx-status-submitted,
+.rx-status-pending,
+.rx-status-under_review,
+.rx-status-pending_review {
+    background: #e8f1ff;
+    color: #3266b0;
+}
+
+.rx-status-eligible {
+    background: #dcf7e9;
+    color: #087a4e;
+}
+
+.rx-status-rejected,
+.rx-status-expired {
+    background: #ffe8e8;
+    color: #bd3434;
+}
+
+/* STATUS MESSAGE */
+
+.rx-status-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px 17px;
+    border: 1px solid #dbe9e3;
+    border-radius: 12px;
+    background: #f1f8f5;
+    color: #365d4e;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.rx-status-info i {
+    margin-top: 3px;
+    color: #0b9270;
+    font-size: 16px;
+}
+
+/* UPLOAD AREA */
+
+.rx-upload-form {
+    margin-top: 20px;
+}
+
+.rx-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 175px;
+    padding: 25px;
+    border: 2px dashed #9ccfbd;
+    border-radius: 15px;
+    background: #f8fdfb;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.rx-dropzone:hover,
+.rx-dropzone.drag-active {
+    border-color: #0b9672;
+    background: #edf9f3;
+    transform: translateY(-2px);
+}
+
+.rx-file-input {
+    display: none;
+}
+
+.rx-upload-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    border-radius: 16px;
+    background: #e0f5eb;
+    color: #078565;
+    font-size: 24px;
+}
+
+.rx-dropzone strong {
+    color: #23493b;
+    font-size: 14px;
+}
+
+.rx-dropzone small {
+    color: #81958b;
+    font-size: 12px;
+}
+
+/* SELECTED FILE */
+
+.rx-selected-file {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+    padding: 13px 15px;
+    border: 1px solid #dcebe5;
+    border-radius: 11px;
+    background: white;
+    font-size: 13px;
+}
+
+.rx-selected-file[hidden],
+.rx-progress[hidden] {
+    display: none !important;
+}
+
+.rx-selected-file i {
+    color: #078565;
+    font-size: 18px;
+}
+
+.rx-file-name {
+    flex: 1;
+    overflow-wrap: anywhere;
+    font-weight: 600;
+    color: #244c3d;
+}
+
+.rx-file-size {
+    color: #7b9187;
+    white-space: nowrap;
+}
+
+/* UPLOAD BUTTON */
+
+.rx-upload-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 16px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #078565, #0baa7c);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.rx-upload-button:hover {
+    background: linear-gradient(135deg, #067457, #08966e);
+    transform: translateY(-1px);
+    box-shadow: 0 7px 18px rgba(8, 133, 101, 0.2);
+}
+
+.rx-upload-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* PROGRESS */
+
+.rx-progress {
+    height: 7px;
+    margin-top: 16px;
+    border-radius: 20px;
+    background: #e2ede8;
+    overflow: hidden;
+}
+
+.rx-progress-bar {
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #078565, #25c69a);
+    transition: width 0.3s ease;
+}
+
+/* UPLOAD FEEDBACK */
+
+.rx-upload-message {
+    margin: 12px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.rx-upload-message:empty {
+    display: none;
+}
+
+/* SECURITY NOTE */
+
+.rx-security-note {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 17px;
+    color: #84958e;
+    font-size: 11px;
+}
+
+.rx-security-note i {
+    color: #0b9270;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .rx-card {
+        padding: 17px;
+    }
+
+    .rx-card-header {
+        align-items: flex-start;
+    }
+
+    .rx-status-badge {
+        margin-left: 0;
+    }
+
+    .rx-dropzone {
+        min-height: 155px;
+        padding: 18px;
+    }
+}
+
+
+/* Prescription upload feedback */
+
+.rx-upload-message[data-type="success"] {
+    color: #078565;
+}
+
+.rx-upload-message[data-type="error"] {
+    color: #c0392b;
+}
+
+.rx-upload-message[data-type="info"] {
+    color: #3266b0;
+}
+
+.rx-upload-button:focus-visible,
+.rx-dropzone:focus-within {
+    outline: 3px solid rgba(11, 150, 114, 0.25);
+    outline-offset: 3px;
+}

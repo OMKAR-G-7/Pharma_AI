@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Agentic AI Pharma System — final-year B.Tech AI &amp; Data Science project (frontend demo).">
+  <title>Cart & Checkout · Agentic AI Pharma System</title>
+  <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+
+<body data-page="order-summary" data-portal="user" data-title="Cart & Checkout">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content" id="main">
+
+        <div class="alert alert-info mb-2"><i class="fa-solid fa-flask"></i>
+          <div><strong>Simulated checkout.</strong> No real payment is taken and no card details are collected. Orders
+            are securely recorded in the PharmAgent database.
+            Payments use Razorpay test mode, and automated delivery
+            events are simulated.</div>
+        </div>
+        <div id="emptyCart" class="card" hidden></div>
+        <div class="cart-layout" id="cartLayout">
+          <div>
+            <section class="card mb-2">
+              <div class="card-head">
+                <h2>Your items</h2><button type="button" class="btn btn-ghost btn-sm" id="clearCart"
+                  style="color:var(--error)"><i class="fa-solid fa-trash"></i> Clear cart</button>
+              </div>
+              <div id="cartList"></div>
+            </section>
+            <div class="alert alert-warning mb-2" id="rxNotice" hidden></div>
+            <section class="card">
+              <h2>Delivery address</h2>
+              <form id="addressForm" novalidate>
+                <div class="form-row">
+                  <div class="field"><label for="a_name">Recipient name</label><input type="text" id="a_name"
+                      autocomplete="name"></div>
+                  <div class="field"><label for="a_phone">Mobile number</label><input type="tel" id="a_phone"
+                      autocomplete="tel"></div>
+                </div>
+                <div class="field"><label for="a_line">Address</label><input type="text" id="a_line"
+                    autocomplete="street-address" placeholder="House no., street, area"></div>
+                <div class="form-row">
+                  <div class="field"><label for="a_city">City</label><input type="text" id="a_city"
+                      autocomplete="address-level2"></div>
+                  <div class="field"><label for="a_pin">PIN code</label><input type="text" id="a_pin"
+                      inputmode="numeric" maxlength="6" autocomplete="postal-code"></div>
+                </div>
+              </form>
+            </section>
+          </div>
+          <aside class="card sticky-card">
+            <h2>Order summary</h2>
+            <div id="summary"></div>
+            <div class="field mt-2"><label for="promo">Promo code</label>
+              <div class="promo-row"><input type="text" id="promo" placeholder="Try HEALTH10" autocomplete="off"><button
+                  type="button" class="btn btn-outline" id="applyPromo">Apply</button></div>
+            </div>
+            <h3 class="mt-2">Payment method <span class="demo-ribbon">Simulated</span></h3>
+            <div class="pay-options">
+              <label class="pay-opt"><input type="radio" name="payment" value="Cash on Delivery" checked><i
+                  class="fa-solid fa-money-bill-wave"></i><span>Cash on Delivery<small>Pay when it arrives
+                    (demo)</small></span></label>
+              <label class="pay-opt"><input type="radio" name="payment" value="UPI (Simulated)"><i
+                  class="fa-solid fa-mobile-screen"></i><span>UPI<small>Simulated — no real
+                    payment</small></span></label>
+              <label class="pay-opt"><input type="radio" name="payment" value="Card (Simulated)"><i
+                  class="fa-solid fa-credit-card"></i><span>Card<small>Simulated — no card details
+                    collected</small></span></label>
+            </div>
+            <button type="button" class="btn btn-primary btn-lg btn-block mt-3" id="placeOrder"><i
+                class="fa-solid fa-lock"></i> Place order (simulated)</button>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="../assets/js/catalog-data.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/cart.js"></script>
+  <script src="../assets/js/orders.js"></script>
+  <script src="../assets/js/medicines.js"></script>
+</body>
+
+</html>

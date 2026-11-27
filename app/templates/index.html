@@ -1,0 +1,135 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Agentic AI Pharma System — final-year B.Tech AI &amp; Data Science project (frontend demo).">
+<title>Home · Agentic AI Pharma System</title>
+<link rel="icon" href="/static/assets/icons/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="/static/css/style.css">
+<link rel="stylesheet" href="/static/css/components.css">
+</head>
+<body data-page="landing" class="landing">
+
+<header class="l-nav">
+  <div class="l-wrap">
+    <a href="/" class="logo"><span class="logo-mark"><i class="fa-solid fa-capsules"></i></span><span>Agentic AI <b>Pharma</b></span></a>
+    <button type="button" class="icon-btn" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    <nav class="l-links" id="landingNav" aria-label="Main">
+      <a href="#features">Features</a><a href="#how">How it works</a><a href="#portals">Portals</a>
+      <div class="l-cta">
+        <a href="/user/login" class="btn btn-outline btn-sm">User Login</a>
+        <a href="/register" class="btn btn-primary btn-sm">Register</a>
+        <a href="/admin/login" class="btn btn-ghost btn-sm"><i class="fa-solid fa-user-shield"></i> Admin</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="l-wrap">
+    <div>
+      <span class="chip chip-warning mb-2"><i class="fa-solid fa-flask"></i> Final-year project demo · B.Tech AI &amp; Data Science</span>
+      <h1>A smarter way to run a <span>digital pharmacy</span></h1>
+      <p class="lead">Agentic AI Pharma System brings an AI health assistant, voice commands, prescription uploads and live inventory into one clean pharmacy experience.</p>
+      <div class="hero-cta">
+        <a href="/user/login" class="btn btn-primary btn-lg"><i class="fa-solid fa-right-to-bracket"></i> User Login</a>
+        <a href="/register" class="btn btn-outline btn-lg"><i class="fa-solid fa-user-plus"></i> Create account</a>
+        <a href="/admin/login" class="btn btn-ghost btn-lg"><i class="fa-solid fa-user-shield"></i> Admin Login</a>
+      </div>
+      <p class="hero-note">
+    <i class="fa-solid fa-circle-info"></i>
+    Powered by FastAPI, SQLite, AI agents and Razorpay Test Mode.
+</p>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="mock-card mock-chat">
+        <header><span class="logo-mark"><i class="fa-solid fa-robot"></i></span> AI Health Assistant</header>
+        <div class="bubble-m u">Is paracetamol in stock?</div>
+        <div class="bubble-m a">Yes — Paracetamol 500 mg is available.
+          <div class="mock-med"><i class="fa-solid fa-tablets"></i><div><strong>Paracetamol Tablets</strong><br><span style="color:#5d6b86">Strip of 15 · ₹32</span></div></div>
+        </div>
+        <div class="bubble-m u">Show my orders</div>
+        <div class="bubble-m a">Your latest order is on its way.</div>
+      </div>
+      <div class="mock-card mock-stat"><span class="ic"><i class="fa-solid fa-boxes-stacked"></i></span><div><strong>Live inventory</strong><small>Synced across portals</small></div></div>
+      <div class="mock-card mock-voice"><span class="mic"><i class="fa-solid fa-microphone"></i></span><div class="wave"><i></i><i></i><i></i><i></i><i></i></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="l-section" id="features">
+  <div class="l-wrap">
+    <div class="sec-head"><h2>Everything a modern pharmacy platform needs</h2><p>Eight connected features built with plain HTML, CSS and JavaScript.</p></div>
+    <div class="feat-grid">
+      <div class="feat"><div class="ic"><i class="fa-solid fa-robot"></i></div><h3>AI Health Assistant</h3><p>Chat to search medicines, check stock and find your orders.<p>Designed to integrate with the backend LangGraph AI assistant for intelligent pharmacy interactions.</p></div>
+      <div class="feat"><div class="ic"><i class="fa-solid fa-microphone-lines"></i></div><h3>Voice Assistant</h3><p>Speak commands such as “search for paracetamol” and hear answers using the browser Web Speech API.</p></div>
+      <div class="feat"><div class="ic"><i class="fa-solid fa-file-medical"></i></div><h3>Prescription Upload</h3><p>Drag-and-drop images or PDFs and follow the review status from upload to decision.</p></div>
+      <div class="feat"><div class="ic"><i class="fa-solid fa-pills"></i></div><h3>Medicine Catalogue</h3><p>Search, filter and sort the pharmacy catalogue with clear prescription-required labels.</p></div>
+      <div class="feat"><div class="ic"><i class="fa-solid fa-cart-shopping"></i></div><h3>Cart &amp; Checkout</h3<p>Database-backed shopping cart, checkout validation and Razorpay test payments.</p></div>
+      <div class="feat"><div class="ic"><i class="fa-solid fa-truck-fast"></i></div><h3>Order Tracking</h3><p>Follow every order from placed to delivered and reorder past purchases in one click.</p></div>
+      <div class="feat"><div class="ic"><i class="fa-solid fa-warehouse"></i></div><h3>Inventory Management</h3><p>Admins add, edit and restock medicines. Changes show up in the catalogue immediately.</p></div>
+      <div class="feat"><div class="ic"><i class="fa-solid fa-chart-pie"></i></div><h3>Admin Analytics</h3><p>Sales trends, low-stock alerts, order status and prescription queues from one dashboard.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="l-section alt" id="how">
+  <div class="l-wrap">
+    <div class="sec-head"><h2>How the demo works</h2><p>Both portals share one browser-based data layer, so every action is visible on both sides.</p></div>
+    <div class="steps">
+      <div class="step"><h3>Customer orders</h3><p>Search medicines, upload a prescription, add to cart and place a simulated order.</p></div>
+      <div class="step"><h3>Admin processes</h3><p>The pharmacy admin reviews prescriptions, updates order status and manages stock.</p></div>
+      <div class="step"><h3>Customer is notified</h3><p>Order history and prescription status update automatically.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="l-section" id="portals">
+  <div class="l-wrap">
+    <div class="sec-head"><h2>Choose your portal</h2><p>The customer and admin portals have separate logins, navigation and layouts.</p></div>
+    <div class="portal-grid">
+      <div class="portal user">
+        <h3><i class="fa-solid fa-user"></i> Customer portal</h3>
+        <ul><li><i class="fa-solid fa-check"></i> AI chat &amp; voice assistant</li><li><i class="fa-solid fa-check"></i> Medicine search, cart &amp; orders</li><li><i class="fa-solid fa-check"></i> Prescription upload &amp; tracking</li></ul>
+        <div class="actions"><a href="/user/login" class="btn btn-light">User Login</a><a href="/register" class="btn btn-outline" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.5)">Register</a></div>
+      </div>
+      <div class="portal admin">
+        <h3><i class="fa-solid fa-user-shield"></i> Admin portal</h3>
+        <ul><li><i class="fa-solid fa-check"></i> Analytics dashboard with charts</li><li><i class="fa-solid fa-check"></i> Inventory, orders and prescriptions</li><li><i class="fa-solid fa-check"></i> Reset demo data anytime</li></ul>
+        <div class="actions"><a href="/admin/login" class="btn btn-light">Admin Login</a></div>
+      </div>
+    </div>
+<div class="disclaimer-band mt-3">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    <div>
+        <strong>Academic prototype.</strong>
+        PharmAgent demonstrates AI-assisted pharmacy workflows.
+        Medicine availability and prescription eligibility must
+        be verified before fulfillment. The AI assistant does not
+        replace qualified medical professionals.
+    </div>
+</div>
+</div>
+</section>
+
+<footer class="l-footer">
+  <div class="l-wrap">
+    <div class="foot-grid">
+      <div><a href="/" class="logo"><span class="logo-mark"><i class="fa-solid fa-capsules"></i></span><span>Agentic AI <b>Pharma</b></span></a>
+        <p class="mt-2">Final-year B.Tech project — Artificial Intelligence &amp; Data Science. Built with HTML5, CSS3 and vanilla JavaScript.</p></div>
+      <div><h4>Customer</h4><a href="/user/login">User Login</a><a href="/register">Register</a></div>
+      <div><h4>Administration</h4><a href="/admin/login">Admin Login</a><a href="#features">Features</a></div>
+    </div>
+    <div class="foot-bottom"><span>&copy; <span id="year">2026</span> Agentic AI Pharma System · Student: Your Name · Guide: Guide Name (edit in index.html)</span><span>Demonstration software — not for real medical use.</span></div>
+  </div>
+</footer>
+
+
+<script src="/static/js/common.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | PharmAgent</title>
+
+    <link rel="icon" href="/static/assets/icons/logo.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/components.css">
+    <link rel="stylesheet" href="/static/css/auth.css">
+</head>
+
+<body>
+
+<div class="auth-page">
+
+    <!-- LEFT BRANDING PANEL -->
+    <aside class="auth-aside">
+
+        <a href="/" class="logo">
+            <span class="logo-mark">
+                <i class="fa-solid fa-capsules"></i>
+            </span>
+
+            <span>Agentic AI <b>Pharma</b></span>
+        </a>
+
+        <div>
+            <h2>Your pharmacy, powered by AI.</h2>
+
+            <p>
+                Create your PharmAgent account to explore medicines,
+                manage orders and experience intelligent pharmacy assistance.
+            </p>
+
+            <ul class="auth-points">
+                <li>
+                    <i class="fa-solid fa-robot"></i>
+                    AI chat and voice assistant
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-prescription"></i>
+                    Prescription management
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Smart shopping and checkout
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-truck-fast"></i>
+                    Order tracking
+                </li>
+            </ul>
+        </div>
+
+        <small>PharmAgent · Academic Project</small>
+
+    </aside>
+
+
+    <!-- REGISTRATION FORM -->
+    <main class="auth-main">
+
+        <div class="auth-card">
+
+            <a href="/" class="back-home">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to home
+            </a>
+
+            <h1>Create Your Account</h1>
+
+            <p class="sub">
+                Enter your details to get started with PharmAgent.
+            </p>
+
+            <div class="alert alert-error mb-2"
+                 id="register-message"
+                 hidden>
+            </div>
+
+            <form id="register-form" novalidate>
+
+                <div class="field">
+                    <label for="full_name">Full Name</label>
+
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-user"></i>
+
+                        <input
+                            type="text"
+                            id="full_name"
+                            name="full_name"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                            minlength="2"
+                        >
+                    </div>
+                </div>
+
+
+                <div class="field">
+                    <label for="email">Email Address</label>
+
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+                </div>
+
+
+                <div class="field">
+                    <label for="phone">Mobile Number</label>
+
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-phone"></i>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter mobile number"
+                            autocomplete="tel"
+                            minlength="10"
+                            maxlength="15"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="field">
+    <label for="password">Create Password</label>
+
+    <div class="input-wrap">
+        <i class="fa-solid fa-lock"></i>
+
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Minimum 8 characters"
+            minlength="8"
+            maxlength="128"
+            autocomplete="new-password"
+            required
+        >
+    </div>
+</div>
+
+
+                <div class="field">
+                    <label for="address">Delivery Address</label>
+
+                    <textarea
+                        id="address"
+                        name="address"
+                        rows="3"
+                        placeholder="Enter your delivery address"
+                    ></textarea>
+                </div>
+
+
+                <button
+                    type="submit"
+                    id="register-button"
+                    class="btn btn-primary btn-block btn-lg"
+                >
+                    <i class="fa-solid fa-user-plus"></i>
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="auth-foot">
+                Already have an account?
+                <a href="/user/login">Log in</a>
+            </p>
+
+            <p class="sec-note">
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <span>
+                    Your registration details are submitted
+                    securely to the PharmAgent backend.
+                </span>
+            </p>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="/static/js/register.js"></script>
+
+</body>
+</html>

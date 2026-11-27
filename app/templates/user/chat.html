@@ -1,0 +1,150 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Agentic AI Pharma System — final-year B.Tech AI &amp; Data Science project (frontend demo).">
+  <title>AI Health Assistant · Agentic AI Pharma System</title>
+  <link rel="icon" href="/static/assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/components.css">
+  <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+
+<body data-page="chat" data-portal="user" data-title="AI Health Assistant">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content" id="main">
+
+        <div class="disclaimer">
+    <i class="fa-solid fa-user-doctor"></i>
+
+    <div>
+        <strong>AI Pharmacy Assistant — not a doctor.</strong>
+
+        Search medicines, check availability,
+        manage your cart and proceed to checkout
+        using conversational AI.
+
+        This assistant does not replace professional
+        medical advice.
+    </div>
+</div>
+        <section class="card chat-card">
+
+    <div class="chat-top">
+
+        <div class="flex gap-2 center">
+
+            <span class="avatar"
+                style="background:linear-gradient(135deg,#0ea5a0,#1a5fd0)">
+                <i class="fa-solid fa-robot"></i>
+            </span>
+
+            <div>
+                <strong>Pharma Assistant</strong>
+
+                <div class="text-xs text-muted">
+                    Agentic AI · Connected to PharmAgent
+                </div>
+            </div>
+
+        </div>
+
+        <button type="button"
+                class="btn btn-outline btn-sm"
+                id="clearChat">
+
+            <i class="fa-solid fa-eraser"></i>
+            Clear display
+
+        </button>
+
+    </div>
+
+    <div class="chat-messages"
+         id="chatLog"
+         role="log"
+         aria-live="polite">
+    </div>
+
+    <div class="suggestions"
+         id="suggestions"
+         aria-label="Suggested questions">
+
+        <button type="button"
+                class="fchip"
+                data-q="Check availability of paracetamol">
+            Check medicine availability
+        </button>
+
+        <button type="button"
+                class="fchip"
+                data-q="Show my cart">
+            Show my cart
+        </button>
+
+        <button type="button"
+                class="fchip"
+                data-q="How do I upload a prescription?">
+            Upload prescription
+        </button>
+
+        <button type="button"
+                class="fchip"
+                data-q="Show my previous orders">
+            My previous orders
+        </button>
+
+    </div>
+
+    <form class="chat-input"
+          id="chatForm"
+          autocomplete="off">
+
+        <label for="chatInput" class="sr-only">
+            Type your message
+        </label>
+
+        <input type="text"
+               id="chatInput"
+               placeholder="Ask about medicines or place an order..."
+               maxlength="2000"
+               required>
+
+        <button type="submit"
+                class="btn btn-primary"
+                id="sendBtn">
+
+            <i class="fa-solid fa-paper-plane"></i>
+            Send
+
+        </button>
+
+    </form>
+
+</section>
+      </main>
+    </div>
+  </div>
+  <script src="/static/js/catalog-data.js"></script>
+  <script src="/static/js/data.js"></script>
+  <script src="/static/js/common.js"></script>
+
+  <script src="/static/js/cart.js"></script>
+  <script src="/static/js/orders.js"></script>
+  <script src="/static/js/medicines.js"></script>
+  <script src="/static/js/chat.js?v=3"></script>
+</body>
+
+</html>
