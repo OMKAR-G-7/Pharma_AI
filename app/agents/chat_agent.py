@@ -2722,7 +2722,7 @@ def clarification_handler(
             "response": (
                 "Your cart is ready for payment.\n\n"
                 "Select Continue to Secure Checkout "
-                "to review your order, delivery address "
+                "to choose a saved or new delivery address, review your order "
                 "and authorize payment."
             )
         }

@@ -10,6 +10,7 @@
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="/static/css/delivery.css?v=2"><script src="/static/js/delivery-theme.js" defer></script>
 </head>
 
 <body>
@@ -63,7 +64,7 @@
 <section class="checkout-intro">
 
     <a
-        href="/checkout?cart_id={{ cart['cart_id'] }}"
+        href="/checkout?cart_id={{ cart['cart_id'] }}{% if request.query_params.get('source') in ['chat','voice'] %}&amp;source={{ request.query_params.get('source') }}{% endif %}"
         class="back-link"
     >
         &larr; Back to Delivery
@@ -139,7 +140,7 @@
                     {% endif %}
 
                     <a
-                        href="/checkout?cart_id={{ cart['cart_id'] }}"
+                        href="/checkout?cart_id={{ cart['cart_id'] }}{% if request.query_params.get('source') in ['chat','voice'] %}&amp;source={{ request.query_params.get('source') }}{% endif %}"
                         class="payment-edit-link"
                     >
                         Change Delivery Address →
@@ -453,7 +454,7 @@
                             </strong>
 
                             <span>
-                                {{ item["quantity"] }} ? ?{{ "%.2f"|format(item["price"]) }}
+                                {{ item["quantity"] }} × ₹{{ "%.2f"|format(item["price"]) }}
                             </span>
 
                         </div>
@@ -581,8 +582,9 @@
     {{ checkout_snapshot | tojson }}
 </script>
 
+<script type="application/json" id="delivery-snapshot">{{ delivery_address | tojson }}</script>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-<script src="/static/js/payment.js?v=3"></script>
+<script src="/static/js/payment.js?v=4"></script>
 <script src="/static/js/checkout.js?v=12"></script>
 
 {% endif %}

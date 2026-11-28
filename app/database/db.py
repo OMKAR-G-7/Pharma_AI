@@ -382,6 +382,15 @@ def init_db():
         )
     """)
 
+    cursor.execute("""CREATE TABLE IF NOT EXISTS saved_delivery_addresses (
+        address_id INTEGER PRIMARY KEY, customer_id TEXT NOT NULL REFERENCES customers(customer_id),
+        label TEXT NOT NULL, address TEXT NOT NULL, UNIQUE(customer_id,address))""")
+    if "is_default" not in {row[1] for row in cursor.execute("PRAGMA table_info(saved_delivery_addresses)")}:
+        cursor.execute("ALTER TABLE saved_delivery_addresses ADD COLUMN is_default INTEGER NOT NULL DEFAULT 0")
+    cursor.execute("""CREATE TABLE IF NOT EXISTS cart_delivery_addresses (
+        cart_id INTEGER PRIMARY KEY REFERENCES carts(cart_id), customer_id TEXT NOT NULL REFERENCES customers(customer_id), address TEXT NOT NULL)""")
+    if "delivery_address" not in {row[1] for row in cursor.execute("PRAGMA table_info(orders)")}:
+        cursor.execute("ALTER TABLE orders ADD COLUMN delivery_address TEXT")
     conn.commit()
 
     conn.close()

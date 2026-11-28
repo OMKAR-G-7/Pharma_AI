@@ -221,6 +221,24 @@ app.add_middleware(
 
 
 
+from app.services.delivery_service import addresses, selected_address, select_address
+
+class DeliveryChoice(BaseModel):
+    address_id: int | None = None
+    address: str | None = Field(default=None, max_length=500)
+    label: str = Field(default="Home", pattern="^(Home|Work|Other)$")
+    save: bool = False
+
+@app.post("/checkout/{cart_id}/delivery")
+def choose_delivery(cart_id: int, data: DeliveryChoice, request: Request):
+    customer_id = request.session.get("customer_id")
+    if not customer_id:
+        raise HTTPException(401, "Authentication required.")
+    try:
+        return {"address": select_address(cart_id, customer_id, data.address_id, data.address, data.label, data.save)}
+    except ValueError as error:
+        raise HTTPException(400, str(error))
+
 class PaymentRequest(BaseModel):
 
     cart_id: int = Field(gt=0)
@@ -228,6 +246,7 @@ class PaymentRequest(BaseModel):
     customer_id: str | None = None
 
     checkout_snapshot: dict
+    delivery_address: str | None = Field(default=None, max_length=500)
 
 class PrescriptionReviewRequest(BaseModel):
 
@@ -759,7 +778,8 @@ def checkout_page(
         name="checkout.html",
         context={
     "cart": cart,
-    "validation": validation
+    "validation": validation,
+    "saved_addresses": addresses(customer_id)
 }
     )
 
@@ -803,24 +823,10 @@ def checkout_payment_page(request: Request, cart_id: int):
     conn = get_connection()
 
     try:
-        cursor = conn.cursor()
-
-        cursor.execute(
-            """
-            SELECT address
-            FROM customers
-            WHERE customer_id = ?
-            """,
-            (customer_id,)
-        )
-
-        customer = cursor.fetchone()
-
-        delivery_address = (
-            customer[0].strip()
-            if customer and customer[0]
-            else None
-        )
+        delivery_address = selected_address(conn, cart_id, customer_id)
+        existing = conn.execute("SELECT delivery_address FROM orders WHERE cart_id=? AND customer_id=? AND order_status <> 'PAYMENT_INIT_FAILED'", (cart_id,customer_id)).fetchone()
+        if existing and existing[0]:
+            delivery_address = existing[0]
 
     finally:
         conn.close()
@@ -867,21 +873,14 @@ def create_payment(
     conn = get_connection()
 
     try:
-        customer = conn.execute("""
-            SELECT address
-            FROM customers
-            WHERE customer_id = ?
-        """, (customer_id,)).fetchone()
-
-        if (
-            not customer
-            or not customer[0]
-            or not customer[0].strip()
-        ):
-            raise HTTPException(
-                status_code=400,
-                detail="Please save a delivery address before payment."
-            )
+        address = selected_address(conn, data.cart_id, customer_id)
+        existing = conn.execute("SELECT delivery_address FROM orders WHERE cart_id=? AND customer_id=? AND order_status <> 'PAYMENT_INIT_FAILED'", (data.cart_id,customer_id)).fetchone() if "delivery_address" in {row[1] for row in conn.execute("PRAGMA table_info(orders)")} else None
+        if existing and existing[0]:
+            address = existing[0]
+        if not address:
+            raise HTTPException(400, "Please select a delivery address before payment.")
+        if data.delivery_address is not None and data.delivery_address != address:
+            raise HTTPException(409, "Delivery address changed. Review checkout again.")
 
     finally:
         conn.close()
@@ -1084,7 +1083,8 @@ def create_payment(
         order = create_order_from_cart(
             cart_id=data.cart_id,
             customer_id=customer_id,
-            expected_snapshot=data.checkout_snapshot
+            expected_snapshot=data.checkout_snapshot,
+            **({"expected_delivery_address": data.delivery_address} if data.delivery_address is not None else {})
         )
 
     except sqlite3.IntegrityError:
@@ -2462,6 +2462,27 @@ def customer_prescription_history(
         "submissions": safe_submissions
     }
 
+
+from typing import Literal
+
+class SavedAddressChange(BaseModel):
+    action: Literal["add", "edit", "delete", "default"]
+    address_id: int | None = None
+    address: str | None = Field(default=None, max_length=500)
+    label: str = Field(default="Home", pattern="^(Home|Work|Other)$")
+
+@app.get("/user/api/addresses")
+def my_addresses(customer_id: str = Depends(require_tracking_customer)):
+    return addresses(customer_id)
+
+@app.post("/user/api/addresses")
+def change_my_addresses(data: SavedAddressChange, customer_id: str = Depends(require_tracking_customer)):
+    from app.services.delivery_service import manage_address
+    try:
+        manage_address(customer_id, data.action, data.address_id, data.address, data.label)
+    except ValueError as error:
+        raise HTTPException(400, str(error))
+    return addresses(customer_id)
 
 @app.get("/user/api/profile")
 def get_my_profile(

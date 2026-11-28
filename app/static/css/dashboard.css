@@ -827,3 +827,14 @@ body[data-page="voice-assistant"] #textCmd {
         height: 90px;
     }
 }
+/* Batch 16 order history contrast */
+html[data-theme=dark] .order-card{background:#1e293b;color:#e2e8f0;border-color:#475569}
+html[data-theme=dark] .order-card :is(.order-items,.text-muted){color:#b8c7db}
+html[data-theme=dark] .order-card .price{color:#f1f5f9}
+html[data-theme=dark] .order-card .tracking-status-message{background:#123d38;color:#c4f5e6}
+html[data-theme=dark] .order-card .tracking-refund-banner{background:#233b60;color:#dbeafe}
+
+[data-theme="dark"] .form-label,
+[data-theme="dark"] label {
+    color: #cbd5e1;
+}

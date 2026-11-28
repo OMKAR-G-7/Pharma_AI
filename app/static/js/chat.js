@@ -246,7 +246,7 @@ const Assistant = {
         ) {
 
           const checkoutUrl =
-            `/checkout?cart_id=${cartId}&source=${channel}`;
+            `${action.delivery_confirmed ? "/checkout/payment" : "/checkout"}?cart_id=${cartId}&source=${channel}`;
 
           html += `
             <div class="btn-row mt-2">

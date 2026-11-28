@@ -18,7 +18,8 @@ def get_connection():
 def create_order_from_cart(
     cart_id: int,
     customer_id: str,
-    expected_snapshot: dict
+    expected_snapshot: dict,
+    expected_delivery_address: str | None = None
 ):
 
     with closing(get_connection()) as conn:
@@ -134,6 +135,14 @@ def create_order_from_cart(
             """, (cart_id, customer_id, total_amount))
 
             order_id = cursor.lastrowid
+            if "delivery_address" in {row[1] for row in cursor.execute("PRAGMA table_info(orders)")}:
+                from app.services.delivery_service import selected_address
+                address = selected_address(conn, cart_id, customer_id)
+                if expected_delivery_address is not None and address != expected_delivery_address:
+                    raise ValueError("Delivery address changed. Review checkout again.")
+                cursor.execute("UPDATE orders SET delivery_address=? WHERE order_id=?", (address,order_id))
+            elif expected_delivery_address is not None:
+                raise ValueError("Delivery address migration required.")
 
 
             # Save order items

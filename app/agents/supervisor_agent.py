@@ -321,6 +321,13 @@ class SupervisorAgent:
             # SAFE PENDING REQUEST REPLACEMENT
             # ============================================
 
+            if previous_stage in {"DELIVERY_SELECT", "DELIVERY_NEW", "DELIVERY_CONFIRM"}:
+                from app.services.conversational_delivery import advance_delivery
+                next_pending, response_text, action = advance_delivery(customer_id, previous_pending, message)
+                next_pending = stamp_confirmation(next_pending, previous_pending)
+                chat_graph.update_state(config, {"messages": [HumanMessage(content=message), AIMessage(content=response_text)], "pending_order": next_pending, "response": response_text, "intent": None})
+                return {"response": response_text, "intent": None, "stage": next_pending.get("stage") if next_pending else None, "action": action}
+
             if previous_stage in {
                 "SELECT_QUANTITY",
                 "SELECT_STRENGTH",
@@ -1251,6 +1258,13 @@ class SupervisorAgent:
 
             stage = pending.get("stage")
 
+            if previous_stage == "CHECKOUT_VALIDATED" and stage == "PAYMENT_READY":
+                from app.services.conversational_delivery import start_delivery
+                next_pending, response_text = start_delivery(customer_id, pending)
+                next_pending = stamp_confirmation(next_pending)
+                chat_graph.update_state(config, {"messages": [AIMessage(content=response_text)], "pending_order": next_pending, "response": response_text})
+                return {"response": response_text, "intent": None, "stage": next_pending.get("stage") if next_pending else None, "action": None}
+
             cart_id = pending.get("cart_id")
 
             action = None
@@ -1303,15 +1317,6 @@ class SupervisorAgent:
                             "cart_id": cart_id
                         }
 
-                    elif (
-                        previous_stage == "CHECKOUT_VALIDATED"
-                        and stage == "PAYMENT_READY"
-                    ):
-
-                        action = {
-                            "type": "INITIATE_PAYMENT",
-                            "cart_id": cart_id
-                        }
 
             return {
                 "response": (

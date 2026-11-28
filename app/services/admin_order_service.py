@@ -237,6 +237,7 @@ def get_admin_order_details(order_id):
         """, (order_id,)).fetchall()
 
         result = dict(order)
+        result["address"] = result.get("delivery_address") or result.get("address")
 
         result["items"] = [
             dict(row) for row in items
@@ -586,7 +587,7 @@ def update_admin_order_status(
 
             if new_status == "DISPATCHED":
 
-                if not (customer["address"] or "").strip():
+                if not ((order["delivery_address"] if "delivery_address" in order.keys() else None) or customer["address"] or "").strip():
 
                     raise ValueError(
                         "Delivery address is missing."

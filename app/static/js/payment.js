@@ -88,7 +88,8 @@ if (
                     },
                     body: JSON.stringify({
     cart_id: cartId,
-    checkout_snapshot: checkoutSnapshot
+    checkout_snapshot: checkoutSnapshot,
+    delivery_address: JSON.parse(document.getElementById("delivery-snapshot").textContent)
 })
                 });
 

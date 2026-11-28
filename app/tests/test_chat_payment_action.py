@@ -128,6 +128,231 @@ def test_unauthenticated():
     print("PASS: Unauthenticated request blocked")
 
 
+
+def test_delivery_workflow():
+    from app.services import conversational_delivery as delivery
+
+    client = authenticated_client()
+
+    cart = {
+        "cart_id": CART_ID,
+        "customer_id": CUSTOMER_ID,
+        "status": "ACTIVE",
+        "items": [{"product_id": 1, "quantity": 2}],
+        "total_amount": 50.0
+    }
+
+    snapshot = {"test_snapshot": True}
+
+    saved = [{
+        "address_id": 0,
+        "label": "Profile address",
+        "address": "Automated Test Delivery Address",
+        "is_default": True
+    }]
+
+    pending = stamp_confirmation({
+        "stage": "CHECKOUT_VALIDATED",
+        "cart_id": CART_ID,
+        "checkout_snapshot": snapshot
+    })
+
+    state = {"pending_order": pending}
+
+    def update_state(config, values, *args, **kwargs):
+        state.update(values)
+
+    with patch.object(
+        chat_graph, "get_state",
+        side_effect=lambda *a, **k: SimpleNamespace(values=state)
+    ), patch.object(
+        chat_graph, "update_state", side_effect=update_state
+    ), patch(
+        "app.agents.supervisor_agent.run_chat_agent"
+    ) as agent, patch.object(
+        delivery, "get_cart", return_value=cart
+    ), patch.object(
+        delivery, "get_checkout_snapshot", return_value=snapshot
+    ), patch.object(
+        delivery, "validate_payment_eligibility",
+        return_value={"payment_decision": "PAYMENT_ALLOWED"}
+    ), patch.object(
+        delivery, "addresses", return_value=saved
+    ), patch.object(
+        delivery, "select_address"
+    ) as select:
+
+        agent.return_value = {
+            "pending_order": {**pending, "stage": "PAYMENT_READY"},
+            "response": "Test checkout",
+            "intent": None
+        }
+
+        def send(message):
+            response = client.post(
+                "/api/chat", json={"message": message}
+            )
+            assert response.status_code == 200, response.text
+            return response.json()
+
+        data = send("yes")
+        assert data["stage"] == "DELIVERY_SELECT", data
+        assert data["action"] is None
+        select.assert_not_called()
+
+        data = send("default")
+        assert data["stage"] == "DELIVERY_CONFIRM", data
+        assert data["action"] is None
+        select.assert_not_called()
+
+        data = send("maybe")
+        assert data["stage"] == "DELIVERY_CONFIRM", data
+        assert data["action"] is None
+        select.assert_not_called()
+
+        data = send("yes")
+        assert data["stage"] == "PAYMENT_READY", data
+        assert data["action"]["type"] == "INITIATE_PAYMENT"
+        assert data["action"]["cart_id"] == CART_ID
+
+        select.assert_called_once_with(
+            CART_ID, CUSTOMER_ID, None,
+            saved[0]["address"], "Other", False
+        )
+
+    print("PASS: Complete delivery and payment confirmation workflow")
+
+
+def test_delivery_safety():
+    from app.services import conversational_delivery as delivery
+
+    snapshot = {"test_snapshot": True}
+
+    cart = {
+        "cart_id": CART_ID,
+        "customer_id": CUSTOMER_ID,
+        "status": "ACTIVE",
+        "items": [{"product_id": 1, "quantity": 2}],
+        "total_amount": 50.0
+    }
+
+    saved = [{
+        "address_id": 0,
+        "label": "Profile address",
+        "address": "Automated Test Delivery Address",
+        "is_default": True
+    }]
+
+    pending = {
+        "stage": "PAYMENT_READY",
+        "cart_id": CART_ID,
+        "checkout_snapshot": snapshot
+    }
+
+    with patch.object(
+        delivery, "get_cart", return_value=cart
+    ) as get_cart, patch.object(
+        delivery, "get_checkout_snapshot", return_value=snapshot
+    ) as get_snapshot, patch.object(
+        delivery, "validate_payment_eligibility",
+        return_value={"payment_decision": "PAYMENT_ALLOWED"}
+    ) as eligibility, patch.object(
+        delivery, "addresses", return_value=saved
+    ) as addresses, patch.object(
+        delivery, "select_address"
+    ) as select:
+
+        selection, _ = delivery.start_delivery(
+            CUSTOMER_ID, pending
+        )
+
+        assert selection["stage"] == "DELIVERY_SELECT"
+
+        confirmation, _, action = delivery.advance_delivery(
+            CUSTOMER_ID, selection, "default"
+        )
+
+        assert confirmation["stage"] == "DELIVERY_CONFIRM"
+        assert action is None
+
+        # Cancellation must not initiate payment.
+        result, _, action = delivery.advance_delivery(
+            CUSTOMER_ID, confirmation, "cancel"
+        )
+        assert result is None and action is None
+
+        # Stale cart snapshot.
+        get_snapshot.return_value = {"changed": True}
+        result, _, action = delivery.advance_delivery(
+            CUSTOMER_ID, confirmation, "yes"
+        )
+        assert result is None and action is None
+        get_snapshot.return_value = snapshot
+
+        # Wrong customer.
+        get_cart.return_value = {
+            **cart, "customer_id": "OTHER_CUSTOMER"
+        }
+        result, _, action = delivery.advance_delivery(
+            CUSTOMER_ID, confirmation, "yes"
+        )
+        assert result is None and action is None
+        get_cart.return_value = cart
+
+        # Eligibility changed.
+        eligibility.return_value = {
+            "payment_decision": "BLOCKED"
+        }
+        result, _, action = delivery.advance_delivery(
+            CUSTOMER_ID, confirmation, "yes"
+        )
+        assert result is None and action is None
+        eligibility.return_value = {
+            "payment_decision": "PAYMENT_ALLOWED"
+        }
+
+        # Saved address changed.
+        addresses.return_value = [{
+            **saved[0], "address": "Different Delivery Address"
+        }]
+        result, _, action = delivery.advance_delivery(
+            CUSTOMER_ID, confirmation, "yes"
+        )
+        assert result is None and action is None
+
+        # Deleted address.
+        addresses.return_value = []
+        result, _, action = delivery.advance_delivery(
+            CUSTOMER_ID, confirmation, "yes"
+        )
+        assert result is None and action is None
+
+        # No saved addresses.
+        result, _ = delivery.start_delivery(
+            CUSTOMER_ID, pending
+        )
+        assert result["stage"] == "DELIVERY_NEW"
+
+        # Invalid new address.
+        result, _, action = delivery.advance_delivery(
+            CUSTOMER_ID, result, "abc"
+        )
+        assert result["stage"] == "DELIVERY_NEW"
+        assert action is None
+
+        # Valid new address requires confirmation.
+        result, _, action = delivery.advance_delivery(
+            CUSTOMER_ID, result,
+            "Test Recipient, Test Road, Nashik 422001"
+        )
+        assert result["stage"] == "DELIVERY_CONFIRM"
+        assert action is None
+
+        select.assert_not_called()
+
+    print("PASS: Delivery safety and stale confirmation checks")
+
+
 def run_tests():
     print("\nStarting chat payment action integration tests...")
 
@@ -137,11 +362,8 @@ def run_tests():
         expected_action="AWAIT_PAYMENT_CONFIRMATION"
     )
 
-    test_payment_action(
-        previous_stage="CHECKOUT_VALIDATED",
-        new_stage="PAYMENT_READY",
-        expected_action="INITIATE_PAYMENT"
-    )
+    test_delivery_workflow()
+    test_delivery_safety()
 
     test_payment_action(
         previous_stage="PAYMENT_READY",
