@@ -7,7 +7,7 @@
 
     <title>Delivery Location | PharmAgent</title>
 
-    <link rel="stylesheet" href="/static/css/checkout.css?v=7">
+    <link rel="stylesheet" href="/static/css/checkout.css?v=8">
 
     <!-- Leaflet CSS -->
     <link
@@ -284,9 +284,39 @@
                         <h3>Order Overview</h3>
 
                         <span>
-                            {{ cart["items"]|length }} items
+                            {{ cart["items"]|length }} products
                         </span>
                     </div>
+
+
+                    <div class="checkout-order-items">
+
+    {% for item in cart["items"] %}
+
+    <div class="checkout-order-item">
+
+        <div class="checkout-item-details">
+
+            <strong>{{ item["product_name"] }}</strong>
+
+            <span>
+                {{ item["quantity"] }} ×
+                ₹{{ "%.2f"|format(item["price"]) }}
+            </span>
+
+        </div>
+
+        <strong class="checkout-item-price">
+            ₹{{ "%.2f"|format(item["subtotal"]) }}
+        </strong>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+
 
                     <div class="preview-row">
                         <span>Medicine Total</span>

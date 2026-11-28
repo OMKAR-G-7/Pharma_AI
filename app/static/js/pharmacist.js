@@ -52,6 +52,12 @@ async function loadDashboard() {
 
     const version = ++requestVersion;
 
+    $("refresh-button").disabled = true;
+
+    prescriptions = [];
+    $("prescription-table").replaceChildren();
+    $("empty-state").hidden = true;
+
     try {
 
         const [stats, result] = await Promise.all([
@@ -79,7 +85,24 @@ async function loadDashboard() {
         prescriptions = [];
         renderTable();
 
+        $("empty-state").hidden = true;
+
+        [
+            "stat-total",
+            "stat-pending",
+            "stat-approved",
+            "stat-rejected"
+        ].forEach(id => {
+            $(id).textContent = "?";
+        });
+
         notify(error.message, true);
+
+    } finally {
+
+        if (version === requestVersion) {
+            $("refresh-button").disabled = false;
+        }
     }
 }
 
@@ -229,7 +252,11 @@ $("review-form").addEventListener("submit", async event => {
 
     event.preventDefault();
 
-    if (!selectedPrescription || $("decision").disabled) return;
+    if (
+        !selectedPrescription ||
+        $("decision").disabled ||
+        $("submit-review").disabled
+    ) return;
 
     const decision = $("decision").value;
     const approved = decision === "APPROVED";

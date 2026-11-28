@@ -1485,3 +1485,111 @@ a {
     outline: 3px solid rgba(11, 150, 114, 0.25);
     outline-offset: 3px;
 }
+
+
+/* Detailed checkout order overview */
+
+.checkout-order-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 280px;
+    overflow-y: auto;
+    margin: 16px 0;
+    scrollbar-width: thin;
+}
+
+.checkout-order-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(128, 128, 128, .18);
+}
+
+.checkout-item-details {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.checkout-item-details strong {
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.checkout-item-details span {
+    font-size: 12px;
+    opacity: .75;
+}
+
+.checkout-item-price {
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.checkout-card {
+    min-width: 0;
+}
+
+.location-message {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+
+    .delivery-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .checkout-order-items {
+        max-height: 220px;
+    }
+
+    .checkout-order-item {
+        gap: 10px;
+    }
+}
+/* Payment demonstration notice */
+
+.payment-demo-notice {
+    margin: 20px 0;
+    padding: 16px;
+    border: 1px solid #d9a441;
+    border-radius: 12px;
+    background: rgba(217, 164, 65, .10);
+}
+
+.payment-demo-notice strong {
+    color: #b7791f;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.payment-demo-notice p {
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 8px 0 0;
+}
+
+.payment-medicine-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.payment-summary {
+    min-width: 0;
+}
+
+.payment-item-price {
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .payment-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

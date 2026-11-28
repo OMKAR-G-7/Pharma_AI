@@ -6,7 +6,10 @@
 
     <title>Payment & Order Review | PharmAgent</title>
 
-    <link rel="stylesheet" href="/static/css/checkout.css">
+    <link rel="stylesheet" href="/static/css/checkout.css?v=8">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 <body>
@@ -450,7 +453,7 @@
                             </strong>
 
                             <span>
-                                Quantity: {{ item["quantity"] }}
+                                {{ item["quantity"] }} ? ?{{ "%.2f"|format(item["price"]) }}
                             </span>
 
                         </div>
@@ -530,7 +533,14 @@
                 ></p>
 
 
-                <div class="payment-security">
+
+    <div class="payment-demo-notice">
+        <strong>TEST PAYMENT MODE</strong>
+        <p>This is a demonstration environment.
+        No real payment should be made.</p>
+    </div>
+
+    <div class="payment-security">
 
                     <div>🔒 Secure payment processing</div>
 
@@ -573,7 +583,7 @@
 
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script src="/static/js/payment.js?v=3"></script>
-<script src="/static/js/checkout.js?v=11"></script>
+<script src="/static/js/checkout.js?v=12"></script>
 
 {% endif %}
 

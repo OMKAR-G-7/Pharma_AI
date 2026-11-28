@@ -55,7 +55,12 @@ const payButton = document.getElementById("pay-button");
 const paymentMessage = document.getElementById("payment-message");
 
 const orderMessages = {
-    PAID: "Payment received successfully.",
+
+    PAID:
+        "Payment received successfully.",
+
+    READY_FOR_FULFILLMENT:
+        "Payment verified. Your order is ready for processing.",
 
     PENDING_PRESCRIPTION_REVIEW:
         "Payment received. Awaiting pharmacist approval.",
@@ -75,11 +80,39 @@ const orderMessages = {
     PROCESSING:
         "Your order is being processed.",
 
+    PACKED:
+        "Your order has been packed.",
+
+    DISPATCHED:
+        "Your order has been dispatched.",
+
+    DELIVERED:
+        "Your order has been delivered.",
+
     COMPLETED:
         "Your order has been completed."
 };
 
+
 if (payButton && paymentMessage) {
+
+        paymentMessage.setAttribute("role", "status");
+
+    paymentMessage.setAttribute(
+        "aria-live",
+        "polite"
+    );
+
+    if (
+        !Number.isSafeInteger(cartId) ||
+        cartId <= 0
+    ) {
+
+        payButton.disabled = true;
+
+        paymentMessage.textContent =
+            "Invalid cart. Please return to your shopping cart.";
+    }
 
     payButton.addEventListener("click", async () => {
 

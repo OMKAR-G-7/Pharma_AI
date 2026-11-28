@@ -1,0 +1,323 @@
+
+/* PharmAgent Premium Staff Portal */
+
+body.staff-portal {
+    --staff-bg: #f4f6fb;
+    --staff-surface: #ffffff;
+    --staff-text: #172033;
+    --staff-muted: #64748b;
+    --staff-border: #e2e8f0;
+    --staff-accent: #5555db;
+
+    background: var(--staff-bg);
+    color: var(--staff-text);
+    font-family: Inter, system-ui, sans-serif;
+}
+
+html[data-staff-theme="dark"] body.staff-portal {
+    --staff-bg: #0d1321;
+    --staff-surface: #151d2d;
+    --staff-text: #edf2ff;
+    --staff-muted: #9aabc4;
+    --staff-border: #29354a;
+    --staff-accent: #a5b4fc;
+    color-scheme: dark;
+}
+
+.staff-portal [hidden] {
+    display: none !important;
+}
+
+.staff-portal .sidebar {
+    background: #151d2d;
+    color: #edf2ff;
+    border-right: 1px solid #29354a;
+}
+
+.staff-portal .brand {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+}
+
+.staff-portal .brand i {
+    color: #a5b4fc;
+}
+
+.staff-portal .portal-label {
+    color: #94a3b8;
+    letter-spacing: 1.5px;
+    font-size: 10px;
+}
+
+.staff-portal .nav-item {
+    border-radius: 11px;
+    color: #b9c7dd;
+    transition: background .18s, color .18s;
+}
+
+.staff-portal .nav-item:hover {
+    background: rgba(129, 140, 248, .12);
+    color: white;
+}
+
+.staff-portal .nav-item.active {
+    background: rgba(99, 102, 241, .22);
+    color: #c7d2fe;
+}
+
+.staff-portal .main-content {
+    min-width: 0;
+    background: var(--staff-bg);
+}
+
+.staff-portal .page-header h1 {
+    font-size: clamp(23px, 3vw, 32px);
+    font-weight: 750;
+    letter-spacing: -1px;
+    color: var(--staff-text);
+}
+
+.staff-portal .page-header p {
+    color: var(--staff-muted);
+}
+
+.staff-portal .stat-card,
+.staff-portal .table-card {
+    background: var(--staff-surface);
+    color: var(--staff-text);
+    border: 1px solid var(--staff-border);
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, .04);
+}
+
+.staff-portal .stat-card {
+    position: relative;
+    overflow: hidden;
+    padding: 22px;
+    min-width: 0;
+}
+
+.staff-portal .stat-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: #6366f1;
+}
+
+.staff-portal .approved-card::before {
+    background: #10b981;
+}
+
+.staff-portal .pending-card::before {
+    background: #f59e0b;
+}
+
+.staff-portal .rejected-card::before {
+    background: #ef4444;
+}
+
+.staff-portal .stat-card span {
+    color: var(--staff-muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.staff-portal .stat-card h2 {
+    color: var(--staff-text);
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+.staff-portal .table-card h2 {
+    color: var(--staff-text);
+    font-size: 18px;
+}
+
+.staff-portal .table-wrapper,
+.staff-portal .finance-table-wrapper {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.staff-portal table {
+    color: var(--staff-text);
+}
+
+.staff-portal th {
+    background: var(--staff-bg);
+    color: var(--staff-muted);
+    font-size: 12px;
+    letter-spacing: .3px;
+}
+
+.staff-portal td,
+.staff-portal th {
+    border-color: var(--staff-border);
+}
+
+.staff-portal tbody tr:hover {
+    background: rgba(99, 102, 241, .05);
+}
+
+.staff-portal input,
+.staff-portal select,
+.staff-portal textarea {
+    background: var(--staff-surface);
+    color: var(--staff-text);
+    border: 1px solid var(--staff-border);
+    border-radius: 10px;
+}
+
+.staff-portal .btn-primary {
+    background: linear-gradient(115deg, #5145cd, #147d85);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.staff-portal button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.staff-portal dialog {
+    background: var(--staff-surface);
+    color: var(--staff-text);
+    border: 1px solid var(--staff-border);
+    border-radius: 20px;
+    max-width: calc(100vw - 32px);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.staff-portal dialog::backdrop {
+    background: rgba(5, 10, 25, .65);
+    backdrop-filter: blur(4px);
+}
+
+.staff-portal #review-details {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--staff-bg);
+    padding: 16px;
+    border-radius: 12px;
+    line-height: 1.8;
+}
+
+.staff-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.staff-control {
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--staff-border);
+    background: var(--staff-surface);
+    color: var(--staff-text);
+    cursor: pointer;
+}
+
+.staff-menu-toggle {
+    display: none;
+}
+
+.staff-portal :focus-visible {
+    outline: 2px solid #818cf8;
+    outline-offset: 3px;
+}
+
+.staff-portal .progress-track {
+    background: var(--staff-bg);
+    border-radius: 8px;
+}
+
+.staff-portal .progress-fill {
+    background: linear-gradient(90deg, #6366f1, #14b8a6);
+    border-radius: 8px;
+}
+
+@media (max-width: 900px) {
+
+    .staff-portal .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 260px;
+        height: 100dvh;
+        z-index: 1000;
+        overflow-y: auto;
+        transform: translateX(-105%);
+        transition: transform .2s ease;
+    }
+
+    .staff-portal.staff-menu-open .sidebar {
+        transform: translateX(0);
+    }
+
+    .staff-portal .main-content {
+        margin-left: 0 !important;
+        width: 100%;
+        padding: 20px;
+    }
+
+    .staff-menu-toggle {
+        display: inline-flex;
+    }
+
+    .staff-portal .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .staff-portal .analytics-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .staff-portal .page-header,
+    .staff-portal .table-header {
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .staff-portal .main-content {
+        padding: 12px;
+    }
+
+    .staff-portal .stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .staff-portal .inventory-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .staff-portal .table-card {
+        padding: 14px;
+    }
+}
+
+
+
+/* Dark mode development banner */
+
+html[data-staff-theme="dark"] .staff-portal .demo-banner {
+    background: #302719;
+    color: #fcd77b;
+    border: 1px solid #665027;
+}
+
+.staff-portal input::placeholder,
+.staff-portal textarea::placeholder {
+    color: var(--staff-muted);
+    opacity: 1;
+}
