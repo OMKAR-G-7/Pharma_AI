@@ -195,6 +195,13 @@ from app.services.agent_activity_service import (
 
 from fastapi import Response
 
+from app.services.conversation_service import (
+    ConversationChannel,
+    create_conversation_session,
+    get_conversation_id
+)
+
+
 load_dotenv()
 
 
@@ -1929,6 +1936,7 @@ def customer_login(data: CustomerLogin, request: Request):
     request.session.clear()
     request.session["customer_id"] = customer["customer_id"]
     request.session["role"] = customer["role"]
+    request.session["conversation_session_id"] = create_conversation_session()
 
     return {
         "message": "Login successful",
@@ -2619,15 +2627,32 @@ def customer_voice_page(
 
 
 
+def require_conversation_session(request: Request) -> str:
+
+    session_id = request.session.get("conversation_session_id")
+
+    if not isinstance(session_id, str) or not session_id.strip():
+
+        raise HTTPException(
+            status_code=401,
+            detail="Please log in again to start a new conversation."
+        )
+
+    return session_id
+
+
 class PaymentResumeRequest(BaseModel):
 
     order_id: int = Field(gt=0)
+
+    channel: ConversationChannel = "chat"
 
 
 @app.post("/api/chat/payment/resume")
 def resume_chat_payment(
     data: PaymentResumeRequest,
     response: Response,
+    session_id: str = Depends(require_conversation_session),
     customer_id: str = Depends(require_tracking_customer)
 ):
 
@@ -2637,7 +2662,11 @@ def resume_chat_payment(
 
         return supervisor_agent.resume_payment(
             customer_id=customer_id,
-            conversation_id=f"customer:{customer_id}",
+            conversation_id=get_conversation_id(
+                customer_id,
+                session_id,
+                data.channel
+            ),
             order_id=data.order_id
         )
 
@@ -2654,6 +2683,8 @@ def resume_chat_payment(
 
 @app.get("/api/chat/history")
 def get_customer_chat_history(
+    channel: ConversationChannel = "chat",
+    session_id: str = Depends(require_conversation_session),
     customer_id: str = Depends(require_tracking_customer)
 ):
 
@@ -2661,7 +2692,11 @@ def get_customer_chat_history(
 
     result = supervisor_agent.get_chat_history(
         customer_id=customer_id,
-        conversation_id=f"customer:{customer_id}"
+        conversation_id=get_conversation_id(
+            customer_id,
+            session_id,
+            channel
+        )
     )
 
     return JSONResponse(
@@ -2676,6 +2711,8 @@ def get_customer_chat_history(
 @app.post("/api/chat", response_model=ChatResponse)
 def chat_with_agent(
     data: ChatRequest,
+    channel: ConversationChannel = "chat",
+    session_id: str = Depends(require_conversation_session),
     customer_id: str = Depends(require_tracking_customer)
 ):
 
@@ -2685,7 +2722,11 @@ def chat_with_agent(
             message=data.message,
             source=data.source,
             customer_id=customer_id,
-            conversation_id=f"customer:{customer_id}"
+            conversation_id=get_conversation_id(
+                customer_id,
+                session_id,
+                channel
+            )
         )
 
         return ChatResponse(**result)

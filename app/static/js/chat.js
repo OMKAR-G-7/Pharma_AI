@@ -8,6 +8,10 @@ const Assistant = {
 
     const message = String(text || "").trim();
 
+    const channel = opts.voice === true
+      ? "voice"
+      : "chat";
+
     const reply = (message) => ({
       html: `<p>${esc(message)}</p>`,
       speech: message,
@@ -33,7 +37,7 @@ const Assistant = {
     try {
 
       const response = await fetch(
-        Assistant.apiEndpoint,
+        `${Assistant.apiEndpoint}?channel=${channel}`,
         {
           method: "POST",
 
@@ -44,9 +48,9 @@ const Assistant = {
           },
 
           body: JSON.stringify({
-    message: message,
-    source: opts.voice === true ? "voice" : "text"
-})
+            message: message,
+            source: opts.voice === true ? "voice" : "text"
+          })
         }
       );
 
@@ -68,10 +72,8 @@ const Assistant = {
       const data = await response.json();
 
       if (typeof Layout !== "undefined") {
-
-    Layout.refreshBadges();
-
-}
+        Layout.refreshBadges();
+      }
 
       const answer = data.response ||
         "I couldn't process your request.";
@@ -80,51 +82,50 @@ const Assistant = {
 
       const answerLower = answer.toLowerCase();
 
-if (
-    answerLower.includes("cart") ||
-    answerLower.includes("checkout")
-) {
+      if (
+        answerLower.includes("cart") ||
+        answerLower.includes("checkout")
+      ) {
 
-    html += `
-        <div class="btn-row mt-2">
+        html += `
+          <div class="btn-row mt-2">
             <a href="/user/cart"
                class="btn btn-outline btn-sm">
-                <i class="fa-solid fa-cart-shopping"></i>
-                View Cart
+              <i class="fa-solid fa-cart-shopping"></i>
+              View Cart
             </a>
-        </div>
-    `;
-}
+          </div>
+        `;
+      }
 
-if (
-    answerLower.includes("order status") ||
-    answerLower.includes("previous orders")
-) {
+      if (
+        answerLower.includes("order status") ||
+        answerLower.includes("previous orders")
+      ) {
 
-    html += `
-        <div class="btn-row mt-2">
+        html += `
+          <div class="btn-row mt-2">
             <a href="/user/orders"
                class="btn btn-outline btn-sm">
-                My Orders
+              My Orders
             </a>
-        </div>
-    `;
-}
-      const action = data.action;
+          </div>
+        `;
+      }
 
+      const action = data.action;
 
       if (data.stage === "CHECKOUT_ON_HOLD") {
 
-    html += `
-        <div class="agent-options">
+        html += `
+          <div class="agent-options">
 
             <button type="button"
                     class="btn btn-primary btn-sm"
                     data-agent-reply="retry">
 
-                <i class="fa-solid fa-rotate-right"></i>
-
-                Retry Checkout
+              <i class="fa-solid fa-rotate-right"></i>
+              Retry Checkout
 
             </button>
 
@@ -132,109 +133,105 @@ if (
                     class="btn btn-outline btn-sm"
                     data-agent-reply="cancel">
 
-                Checkout Later
+              Checkout Later
 
             </button>
 
-        </div>
-    `;
-}
-
+          </div>
+        `;
+      }
 
       if (action?.type === "UPLOAD_PRESCRIPTION") {
 
-    const cartId = Number(action.cart_id);
-    const productId = Number(action.product_id);
+        const cartId = Number(action.cart_id);
+        const productId = Number(action.product_id);
 
-    if (
-        Number.isSafeInteger(cartId) &&
-        Number.isSafeInteger(productId) &&
-        cartId > 0 &&
-        productId > 0
-    ) {
+        if (
+          Number.isSafeInteger(cartId) &&
+          Number.isSafeInteger(productId) &&
+          cartId > 0 &&
+          productId > 0
+        ) {
 
-        const source = opts.voice ? "voice" : "chat";
-
-        const uploadUrl =
+          const uploadUrl =
             `/user/upload-prescription?cart_id=${cartId}` +
-            `&product_id=${productId}&source=${source}`;
+            `&product_id=${productId}&source=${channel}`;
 
-        html += `
+          html += `
             <div class="btn-row mt-2">
 
-                <a href="${uploadUrl}"
-                   class="btn btn-primary">
+              <a href="${uploadUrl}"
+                 class="btn btn-primary">
 
-                    <i class="fa-solid fa-file-medical"></i>
+                <i class="fa-solid fa-file-medical"></i>
 
-                    Upload Prescription
+                Upload Prescription
 
-                </a>
+              </a>
 
             </div>
-        `;
+          `;
 
-        return {
-    html: html,
-    speech: answer,
-    action: {
-        type: "UPLOAD_PRESCRIPTION",
-        cart_id: cartId,
-        product_id: productId,
-        url: uploadUrl,
-        navigate: false
-    }
-};
+          return {
+            html: html,
+            speech: answer,
+            action: {
+              type: "UPLOAD_PRESCRIPTION",
+              cart_id: cartId,
+              product_id: productId,
+              url: uploadUrl,
+              navigate: false
+            }
+          };
 
-    }
-
-}
+        }
+      }
 
       const productOptions = [
-    ...answer.matchAll(/^(\d+)\.\s+(.+)$/gm)
-];
+        ...answer.matchAll(/^(\d+)\.\s+(.+)$/gm)
+      ];
 
-if (
-    productOptions.length > 0 &&
-    answerLower.includes("which product")
-) {
+      if (
+        productOptions.length > 0 &&
+        answerLower.includes("which product")
+      ) {
 
-    html += '<div class="agent-options">';
+        html += '<div class="agent-options">';
 
-    for (const option of productOptions) {
+        for (const option of productOptions) {
 
-        html += `
+          html += `
             <button type="button"
                     class="btn btn-outline btn-sm"
                     data-agent-reply="${esc(option[1])}">
-                ${esc(option[2])}
+              ${esc(option[2])}
             </button>
-        `;
-    }
+          `;
+        }
 
-    html += '</div>';
-}
+        html += '</div>';
+      }
 
-if (/\(yes\/no\)/i.test(answer)) {
+      if (/\(yes\/no\)/i.test(answer)) {
 
-    html += `
-        <div class="agent-options">
+        html += `
+          <div class="agent-options">
 
             <button type="button"
                     class="btn btn-primary btn-sm"
                     data-agent-reply="yes">
-                Yes
+              Yes
             </button>
 
             <button type="button"
                     class="btn btn-outline btn-sm"
                     data-agent-reply="no">
-                No
+              No
             </button>
 
-        </div>
-    `;
-}
+          </div>
+        `;
+      }
 
       if (
         action &&
@@ -248,31 +245,27 @@ if (/\(yes\/no\)/i.test(answer)) {
           cartId > 0
         ) {
 
-          const source = opts.voice === true
-    ? "voice"
-    : "chat";
-
-const checkoutUrl =
-    `/checkout?cart_id=${cartId}&source=${source}`;
+          const checkoutUrl =
+            `/checkout?cart_id=${cartId}&source=${channel}`;
 
           html += `
-                        <div class="btn-row mt-2">
-                            <a href="${checkoutUrl}"
-                               class="btn btn-primary">
-                                <i class="fa-solid fa-lock"></i>
-                                Continue to Secure Checkout
-                            </a>
-                        </div>
-                    `;
+            <div class="btn-row mt-2">
+              <a href="${checkoutUrl}"
+                 class="btn btn-primary">
+                <i class="fa-solid fa-lock"></i>
+                Continue to Secure Checkout
+              </a>
+            </div>
+          `;
 
           return {
             html: html,
             speech: answer,
             action: {
-                type: "INITIATE_PAYMENT",
-                cart_id: cartId,
-                url: checkoutUrl,
-                navigate: false
+              type: "INITIATE_PAYMENT",
+              cart_id: cartId,
+              url: checkoutUrl,
+              navigate: false
             }
           };
         }
@@ -368,10 +361,7 @@ App.page('chat', () => {
         `);
     }
 
-
-
-
-        async function restoreHistory() {
+    async function restoreHistory() {
 
         busy = true;
         sendBtn.disabled = true;
@@ -379,7 +369,7 @@ App.page('chat', () => {
         try {
 
             const response = await fetch(
-                "/api/chat/history",
+                "/api/chat/history?channel=chat",
                 {
                     credentials: "same-origin",
                     cache: "no-store"
@@ -460,9 +450,6 @@ App.page('chat', () => {
         }
     }
 
-
-
-
     async function send(text) {
 
         text = String(text || "").trim();
@@ -522,26 +509,26 @@ App.page('chat', () => {
 
     log.addEventListener('click', (event) => {
 
-    const button = event.target.closest(
-        '[data-agent-reply]'
-    );
+        const button = event.target.closest(
+            '[data-agent-reply]'
+        );
 
-    if (!button || busy) {
-        return;
-    }
+        if (!button || busy) {
+            return;
+        }
 
-    if (button.closest('.msg') !== log.lastElementChild) {
-        return;
-    }
+        if (button.closest('.msg') !== log.lastElementChild) {
+            return;
+        }
 
-    button.closest('.agent-options')
-        .querySelectorAll('button')
-        .forEach(btn => {
-            btn.disabled = true;
-        });
+        button.closest('.agent-options')
+            .querySelectorAll('button')
+            .forEach(btn => {
+                btn.disabled = true;
+            });
 
-    send(button.dataset.agentReply);
-});
+        send(button.dataset.agentReply);
+    });
 
     if (suggestions) {
 
@@ -594,55 +581,98 @@ App.page('chat', () => {
 
         async function initializeChat() {
 
-    const resumeParams = new URLSearchParams(
-        window.location.search
-    );
+        const resumeParams = new URLSearchParams(
+            window.location.search
+        );
 
-    if (resumeParams.get("resume") === "payment") {
+        if (resumeParams.get("resume") === "payment") {
 
-        busy = true;
-        sendBtn.disabled = true;
+            busy = true;
+            sendBtn.disabled = true;
 
-        try {
+            try {
 
-            const orderId = Number(
-                resumeParams.get("order_id")
-            );
-
-            if (
-                !Number.isSafeInteger(orderId) ||
-                orderId <= 0
-            ) {
-                throw new Error("Invalid order ID.");
-            }
-
-            const response = await fetch(
-                "/api/chat/payment/resume",
-                {
-                    method: "POST",
-
-                    credentials: "same-origin",
-
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-
-                    body: JSON.stringify({
-                        order_id: orderId
-                    })
-                }
-            );
-
-            const result = await response.json();
-
-            if (!response.ok) {
-
-                throw new Error(
-                    typeof result.detail === "string"
-                        ? result.detail
-                        : "Unable to confirm payment."
+                const orderId = Number(
+                    resumeParams.get("order_id")
                 );
+
+                if (
+                    !Number.isSafeInteger(orderId) ||
+                    orderId <= 0
+                ) {
+                    throw new Error("Invalid order ID.");
+                }
+
+                const response = await fetch(
+                    "/api/chat/payment/resume",
+                    {
+                        method: "POST",
+
+                        credentials: "same-origin",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            order_id: orderId,
+                            channel: "chat"
+                        })
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        typeof result.detail === "string"
+                            ? result.detail
+                            : "Unable to confirm payment."
+                    );
+                }
+
+                history.replaceState(
+                    null,
+                    "",
+                    window.location.pathname
+                );
+
+                await restoreHistory();
+
+            } catch (error) {
+
+                console.error(
+                    "Payment resume error:",
+                    error
+                );
+
+                await restoreHistory();
+
+                addMsg(
+                    "bot",
+                    "<p>Unable to restore your payment confirmation. " +
+                    "Please check My Orders or refresh this page.</p>"
+                );
+
+            } finally {
+
+                busy = false;
+                sendBtn.disabled = false;
             }
+
+            return;
+        }
+
+        const restored = await restoreHistory();
+
+        if (!restored) {
+            return;
+        }
+
+        if (
+            resumeParams.get("resume") === "prescription"
+        ) {
 
             history.replaceState(
                 null,
@@ -650,54 +680,16 @@ App.page('chat', () => {
                 window.location.pathname
             );
 
-            await restoreHistory();
-
-        } catch (error) {
-
-            console.error("Payment resume error:", error);
-
-            await restoreHistory();
-
             addMsg(
                 "bot",
-                "<p>Unable to restore your payment confirmation. " +
-                "Please check My Orders or refresh this page.</p>"
+                "<p>Checking your updated prescription " +
+                "and checkout requirements...</p>"
             );
 
-        } finally {
-
-            busy = false;
-            sendBtn.disabled = false;
+            await send("Recheck checkout");
         }
-
-        return;
     }
 
-    const restored = await restoreHistory();
-
-    if (!restored) {
-        return;
-    }
-
-    if (
-        resumeParams.get("resume") === "prescription"
-    ) {
-
-        history.replaceState(
-            null,
-            "",
-            window.location.pathname
-        );
-
-        addMsg(
-            "bot",
-            "<p>Checking your updated prescription " +
-            "and checkout requirements...</p>"
-        );
-
-        await send("Recheck checkout");
-    }
-}
     initializeChat();
 
 });

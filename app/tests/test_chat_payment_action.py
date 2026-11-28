@@ -45,8 +45,12 @@ def authenticated_client():
         "local-development-secret-change-before-deployment"
     )
 
+    from app.services.conversation_service import create_conversation_session
+
     session_data = json.dumps({
-        "customer_id": CUSTOMER_ID
+        "customer_id": CUSTOMER_ID,
+        "role": "CUSTOMER",
+        "conversation_session_id": create_conversation_session()
     }).encode("utf-8")
 
     encoded = base64.b64encode(
