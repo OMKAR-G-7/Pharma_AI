@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="docs/banner.png" alt="PharmAgent Banner" width="100%">
+</p>
+
+
 <div align="center">
 
 # PharmAgent
