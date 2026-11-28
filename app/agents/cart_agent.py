@@ -169,6 +169,109 @@ class CartAgent:
         return text
 
 
+
+    def process_read_only(self, message, customer_id):
+
+        text = message.casefold().strip().rstrip(".?!।॥")
+        text = " ".join(text.split())
+
+        view_commands = {
+            "show my cart",
+            "view cart",
+            "view my cart",
+            "show cart",
+            "what is in my cart",
+            "what's in my cart",
+            "show my basket",
+            "what have i added",
+            "anything in my cart",
+            "what did i add",
+            "show cart items",
+            "list my medicines",
+            "show my medicines",
+            "what medicines are in my cart"
+        }
+
+        total_commands = {
+            "check total",
+            "check cart total",
+            "cart total",
+            "show total",
+            "show cart total",
+            "how much is my total",
+            "how much is my cart",
+            "how much is my bill",
+            "what is my total",
+            "what's my total",
+            "total amount",
+            "total price",
+            "check bill",
+            "show bill",
+            "how much do i need to pay",
+            "how much do i have to pay"
+        }
+
+        count_commands = {
+            "how many items",
+            "how many items in my cart",
+            "how many medicines",
+            "how many products",
+            "cart quantity",
+            "check quantity",
+            "count my items"
+        }
+
+        if text not in (
+            view_commands | total_commands | count_commands
+        ):
+            return None
+
+        cart = self.get_active_cart(customer_id)
+
+        if not cart or not cart["items"]:
+
+            return {
+                "response": (
+                    "Your cart is currently empty. "
+                    "Your cart total is ₹0.00."
+                ),
+                "changed": False
+            }
+
+        if text in total_commands:
+
+            response = (
+                f"Your current cart total is "
+                f"₹{cart['total_amount']:.2f}.\n\n"
+                "Prescription and availability checks "
+                "apply before payment."
+            )
+
+        elif text in count_commands:
+
+            products = len(cart["items"])
+
+            quantity = sum(
+                item["quantity"]
+                for item in cart["items"]
+            )
+
+            response = (
+                f"Your cart contains {products} "
+                f"different product(s), with a total "
+                f"quantity of {quantity}."
+            )
+
+        else:
+
+            response = self.summarize(cart)
+
+        return {
+            "response": response,
+            "changed": False
+        }
+
+
     def process(
         self,
         message,
@@ -212,14 +315,14 @@ class CartAgent:
             "show my basket"
         }
 
-        if text in view_commands:
+        read_only_result = self.process_read_only(
+            message,
+            customer_id
+        )
 
-            cart = self.get_active_cart(customer_id)
+        if read_only_result is not None:
+            return read_only_result
 
-            return {
-                "response": self.summarize(cart),
-                "changed": False
-            }
 
         remove_match = re.fullmatch(
             r"(?:remove|delete)\s+(.+?)(?:\s+from\s+(?:my\s+)?cart)?",

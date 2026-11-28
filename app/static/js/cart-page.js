@@ -191,8 +191,7 @@ const CartPage = {
 
         container.innerHTML = `
 
-            <div class="grid gap-2"
-                 style="grid-template-columns:minmax(0, 1fr) 320px">
+            <div class="premium-cart-layout">
 
                 <section>
 
@@ -222,9 +221,7 @@ const CartPage = {
 
                         ${items.map(item => `
 
-                            <div class="flex between center wrap gap-2"
-                                 style="padding:18px 0;
-                                        border-bottom:1px solid #e5e7eb">
+                            <div class="flex between center wrap gap-2 premium-cart-row">
 
                                 <div class="flex gap-2 center grow">
 
