@@ -68,7 +68,7 @@ REQUIRED_TABLES = {
     "refill_preferences",
     "refill_predictions",
     "refill_reminders",
-    "agent_activity"
+    "agent_activity",
     "order_item_costs",
     "operating_expenses",
 }
