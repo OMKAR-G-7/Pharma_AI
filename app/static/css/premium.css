@@ -1228,3 +1228,201 @@ body[data-portal="user"] .topbar {
         position: static;
     }
 }
+
+
+/* ==========================================
+   PREMIUM MEDICINE CATALOGUE
+========================================== */
+
+#medGrid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+    gap: 20px;
+}
+
+.premium-med-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 18px;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.premium-med-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .09);
+}
+
+.premium-med-card .med-visual {
+    height: 125px;
+    background: linear-gradient(
+        135deg,
+        rgba(99, 102, 241, .15),
+        rgba(20, 184, 166, .12)
+    );
+    color: #6366f1;
+}
+
+.premium-med-card .med-visual > i {
+    font-size: 42px;
+}
+
+.premium-med-card .med-body {
+    flex: 1;
+    padding: 18px;
+}
+
+.premium-med-card h3 {
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.premium-med-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0;
+}
+
+.premium-med-tags span {
+    padding: 4px 9px;
+    border-radius: 7px;
+    background: rgba(99, 102, 241, .12);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.premium-med-information {
+    display: grid;
+    gap: 7px;
+    margin: 12px 0;
+    font-size: 12px;
+    opacity: .75;
+}
+
+.premium-med-price {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 15px 0;
+}
+
+.premium-med-price strong {
+    font-size: 25px;
+    font-weight: 800;
+    color: #059669;
+}
+
+.premium-med-price span {
+    font-size: 11px;
+    opacity: .7;
+}
+
+.premium-med-verification {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    border-radius: 9px;
+    background: rgba(245, 158, 11, .10);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.premium-med-purchase {
+    display: grid;
+    gap: 10px;
+    padding: 16px 18px;
+    border-top: 1px solid rgba(128, 128, 128, .18);
+}
+
+.premium-quantity-row,
+.premium-med-subtotal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.premium-quantity-control {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border: 1px solid rgba(128, 128, 128, .25);
+    border-radius: 10px;
+}
+
+.premium-quantity-control button {
+    width: 32px;
+    height: 36px;
+    border: 0;
+    background: rgba(99, 102, 241, .10);
+    color: inherit;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.premium-quantity-control button:hover {
+    background: rgba(99, 102, 241, .20);
+}
+
+.premium-quantity-control input {
+    width: 66px;
+    height: 36px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    text-align: center;
+    font-weight: 700;
+    appearance: textfield;
+}
+
+.premium-quantity-control input::-webkit-inner-spin-button,
+.premium-quantity-control input::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+.premium-med-subtotal {
+    padding: 8px 0;
+}
+
+.premium-med-subtotal strong {
+    font-size: 16px;
+}
+
+.premium-med-purchase > .btn {
+    width: 100%;
+}
+
+#medGrid > .empty-state,
+#medGrid > .alert {
+    grid-column: 1 / -1;
+}
+
+[data-theme="dark"] .premium-med-price strong {
+    color: #34d399;
+}
+
+[data-theme="dark"] .premium-med-card .med-visual {
+    color: #a5b4fc;
+}
+
+[data-theme="dark"] .premium-med-verification {
+    color: #fcd34d;
+}
+
+@media (max-width: 600px) {
+    #medGrid {
+        gap: 14px;
+    }
+
+    .premium-med-card .med-visual {
+        height: 100px;
+    }
+}

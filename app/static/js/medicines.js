@@ -47,50 +47,131 @@ const Meds = {
         }).format(Number(price) || 0);
     },
 
-    cardHTML(m) {
+        cardHTML(m) {
+
         const price = Number(m.price_inr ?? 0);
 
+        const isDemo = /^demo\s/i.test(
+            m.product_name || ""
+        );
+
         return `
-            <article class="med-card"
+            <article class="med-card premium-med-card"
                      data-id="${esc(m.product_id)}">
 
                 <div class="med-visual cat-well">
+
                     <span class="tag badge badge-muted">
-                        Medicine
+                        ${isDemo ? "DEMO Product" : "Medicine"}
                     </span>
 
                     <i class="fa-solid fa-pills"
                        aria-hidden="true"></i>
+
                 </div>
 
                 <div class="med-body">
 
                     <h3>${esc(m.product_name)}</h3>
 
-                    <span class="generic">
-                        PZN: ${esc(m.pzn || "Not available")}
-                    </span>
-
-                    <span class="text-sm text-muted">
-                        Pack size: ${esc(m.package_size || "Not available")}
-                    </span>
-
-                    <div class="med-meta">
-                        <span class="price">
-                            ${Meds.money(price)}
+                    ${m.generic_name ? `
+                        <span class="generic">
+                            ${esc(m.generic_name)}
                         </span>
+                    ` : ""}
+
+                    <div class="premium-med-tags">
+
+                        ${m.strength ? `
+                            <span>${esc(m.strength)}</span>
+                        ` : ""}
+
+                        ${m.dosage_form ? `
+                            <span>${esc(m.dosage_form)}</span>
+                        ` : ""}
+
                     </div>
 
-                    <span class="demo-pill">
-                        Inventory verification pending
-                    </span>
+                    <div class="premium-med-information">
+
+                        <span>
+                            <i class="fa-solid fa-box"></i>
+                            ${esc(m.package_size || "Pack size unavailable")}
+                        </span>
+
+                        <span>
+                            PZN: ${esc(m.pzn || "Unavailable")}
+                        </span>
+
+                    </div>
+
+                    <div class="premium-med-price">
+
+                        <strong>${Meds.money(price)}</strong>
+
+                        <span>Per catalogue unit</span>
+
+                    </div>
+
+                    <div class="premium-med-verification">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        <span>
+                            Stock and prescription checks pending
+                        </span>
+
+                    </div>
 
                 </div>
 
-                <div class="med-actions">
+                <div class="premium-med-purchase">
+
+                    <div class="premium-quantity-row">
+
+                        <label for="qty-${esc(m.product_id)}">
+                            Quantity
+                        </label>
+
+                        <div class="premium-quantity-control">
+
+                            <button type="button"
+                                    data-action="decrease"
+                                    aria-label="Decrease quantity">
+                                −
+                            </button>
+
+                            <input type="number"
+                                   id="qty-${esc(m.product_id)}"
+                                   class="med-quantity"
+                                   value="1"
+                                   min="1"
+                                   max="999999"
+                                   step="1"
+                                   aria-label="Quantity">
+
+                            <button type="button"
+                                    data-action="increase"
+                                    aria-label="Increase quantity">
+                                +
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="premium-med-subtotal">
+
+                        <span>Subtotal</span>
+
+                        <strong class="med-subtotal">
+                            ${Meds.money(price)}
+                        </strong>
+
+                    </div>
 
                     <button type="button"
-                            class="btn btn-primary btn-sm"
+                            class="btn btn-primary"
                             data-action="add"
                             data-id="${esc(m.product_id)}">
 
@@ -105,7 +186,7 @@ const Meds = {
                             data-id="${esc(m.product_id)}">
 
                         <i class="fa-solid fa-circle-info"></i>
-                        Details
+                        View details
 
                     </button>
 
@@ -114,7 +195,6 @@ const Meds = {
             </article>
         `;
     },
-
     openDetails(id) {
         const m = Meds.get(id);
 
@@ -197,35 +277,158 @@ const Meds = {
         });
     },
 
-    bindCardActions(container) {
+        bindCardActions(container) {
 
-    container.addEventListener("click", async event => {
+        let adding = false;
 
-        const button = event.target.closest("[data-action]");
+        function validQuantity(value) {
 
-        if (!button) return;
+            const quantity = Number(value);
 
-        const action = button.dataset.action;
-        const productId = button.dataset.id;
-
-        if (action === "details") {
-            Meds.openDetails(productId);
-            return;
+            return Number.isSafeInteger(quantity)
+                && quantity >= 1
+                && quantity <= 999999;
         }
 
-        if (action === "add") {
+        function updateSubtotal(card) {
+
+            const medicine = Meds.get(card.dataset.id);
+
+            const input = card.querySelector(".med-quantity");
+
+            const subtotal = card.querySelector(".med-subtotal");
+
+            if (!medicine || !input || !subtotal) return;
+
+            if (!validQuantity(input.value)) {
+
+                subtotal.textContent = "—";
+                return;
+            }
+
+            subtotal.textContent = Meds.money(
+                Number(medicine.price_inr ?? 0)
+                * Number(input.value)
+            );
+        }
+
+        container.addEventListener("input", event => {
+
+            if (!event.target.matches(".med-quantity")) {
+                return;
+            }
+
+            const card = event.target.closest(".med-card");
+
+            if (card) updateSubtotal(card);
+        });
+
+        container.addEventListener("click", async event => {
+
+            const button = event.target.closest("[data-action]");
+
+            if (!button) return;
+
+            const card = button.closest(".med-card");
+
+            if (!card) return;
+
+            const action = button.dataset.action;
+
+            const productId = card.dataset.id;
+
+            const input = card.querySelector(".med-quantity");
+
+            if (action === "details") {
+
+                Meds.openDetails(productId);
+                return;
+            }
+
+            if (
+                action === "increase" ||
+                action === "decrease"
+            ) {
+
+                if (adding) return;
+
+                let quantity = validQuantity(input.value)
+                    ? Number(input.value)
+                    : 1;
+
+                quantity += action === "increase" ? 1 : -1;
+
+                input.value = Math.min(
+                    999999,
+                    Math.max(1, quantity)
+                );
+
+                updateSubtotal(card);
+
+                return;
+            }
+
+            if (action !== "add" || adding) return;
+
+            if (!validQuantity(input.value)) {
+
+                Toast.show(
+                    "Please enter a valid positive whole quantity.",
+                    "warning"
+                );
+
+                input.focus();
+                return;
+            }
+
+            const quantity = Number(input.value);
+
+            const controls = card.querySelectorAll(
+                "button, input"
+            );
 
             try {
 
-                button.disabled = true;
-                button.innerHTML = "Adding...";
+                adding = true;
 
-                await MedicineCart.add(productId, 1);
+                controls.forEach(
+                    element => element.disabled = true
+                );
+
+                button.innerHTML = `
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    Adding...
+                `;
+
+                await MedicineCart.add(
+                    productId,
+                    quantity
+                );
 
                 Toast.show(
-                    "Medicine added to your cart successfully.",
+                    `${quantity} unit(s) added to your cart.`,
                     "success"
                 );
+
+                input.value = 1;
+
+                updateSubtotal(card);
+
+                window.dispatchEvent(
+                    new Event("pharmagent:cart-updated")
+                );
+
+                try {
+
+                    await Layout.refreshBadges();
+
+                } catch (badgeError) {
+
+                    console.warn(
+                        "Cart badge refresh failed:",
+                        badgeError
+                    );
+                }
 
             } catch (error) {
 
@@ -238,14 +441,19 @@ const Meds = {
 
             } finally {
 
-                button.disabled = false;
+                adding = false;
 
-                button.innerHTML =
-                    '<i class="fa-solid fa-cart-plus"></i> Add to cart';
+                controls.forEach(
+                    element => element.disabled = false
+                );
+
+                button.innerHTML = `
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to cart
+                `;
             }
-        }
-    });
-}
+        });
+    }
 };
 
 
@@ -302,19 +510,40 @@ App.page("medicine-search", async () => {
 
             let medicines = Meds.all().filter(m => {
 
-                const searchable = [
-                    m.product_name,
-                    m.pzn,
-                    m.description,
-                    m.package_size
-                ].join(" ").toLowerCase();
+                const normalize = value => String(value ?? "")
+    .toLowerCase()
+    .replace(
+        /(\d)\s+(mg|mcg|ml|g)\b/g,
+        "$1$2"
+    )
+    .replace(/\s+/g, " ")
+    .trim();
 
-                if (
-                    query &&
-                    !searchable.includes(query)
-                ) {
-                    return false;
-                }
+const searchable = normalize([
+    m.product_name,
+    m.pzn,
+    m.description,
+    m.package_size,
+    m.generic_name,
+    m.brand,
+    m.active_ingredient,
+    m.strength,
+    m.dosage_form,
+    m.category,
+    m.manufacturer
+].filter(Boolean).join(" "));
+
+const searchTerms = normalize(query)
+    .split(" ")
+    .filter(Boolean);
+
+if (
+    !searchTerms.every(
+        term => searchable.includes(term)
+    )
+) {
+    return false;
+}
 
                 const price = Number(m.price_inr ?? 0);
 
@@ -483,21 +712,36 @@ const MedicineCart = {
         console.log("Active cart initialized:", this.cartId);
     },
 
-    async add(productId, quantity = 1) {
+        async add(productId, quantity = 1) {
 
-        if (!this.cartId) {
-            await this.initialize();
+        productId = Number(productId);
+        quantity = Number(quantity);
+
+        if (
+            !Number.isSafeInteger(productId) ||
+            productId <= 0
+        ) {
+            throw new Error("Invalid medicine.");
         }
 
-        const result = await this.request(
+        if (
+            !Number.isSafeInteger(quantity) ||
+            quantity < 1 ||
+            quantity > 999999
+        ) {
+            throw new Error("Invalid quantity.");
+        }
+
+        // Resolve the current active cart before adding.
+        await this.initialize();
+
+        return this.request(
             `/carts/${this.cartId}/items`,
             "POST",
             {
-                product_id: Number(productId),
-                quantity: Number(quantity)
+                product_id: productId,
+                quantity: quantity
             }
         );
-
-        return result;
     }
 };
