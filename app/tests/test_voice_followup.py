@@ -1,3 +1,12 @@
+# Configure Unicode-safe test output
+import sys
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8")
+
 from unittest.mock import patch
 
 from langchain_core.messages import HumanMessage
