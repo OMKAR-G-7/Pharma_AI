@@ -1,6 +1,8 @@
-﻿# PharmAgent — Agentic AI Pharma System
+# PharmAgent — Agentic AI Pharma System
 
 An academic final-year B.Tech Artificial Intelligence and Data Science project demonstrating an agent-powered pharmacy management and ordering system.
+
+**Release:** V4.0.0 demo | Source commit: `c052299b571d265181b4ea176c29b281635c59d2`
 
 ## Overview
 
@@ -22,7 +24,9 @@ The system integrates medicine identification, inventory verification, conversat
 - Razorpay test-mode payments
 - Order history and tracking
 - Invoice generation
-- Customer profile management
+- Customer profile management and saved delivery addresses (add, edit, delete, default)
+- One-time delivery addresses and order-specific address snapshots
+- Light/dark interface
 
 ### Agentic AI Assistant
 
@@ -32,9 +36,9 @@ The system integrates medicine identification, inventory verification, conversat
 - Medicine strength and dosage-form clarification
 - Inventory availability verification
 - Conversational cart management
-- Persistent conversation state
+- Session-scoped conversation state with separate chat and voice channels sharing the customer cart
 - Checkout validation
-- Explicit payment confirmation
+- Delivery selection and explicit address/total confirmation before secure payment
 - Post-payment conversation resumption
 - Order tracking
 - Voice assistant integration
@@ -49,6 +53,8 @@ The system integrates medicine identification, inventory verification, conversat
 - Pharmacist dashboard
 - Automated order status progression
 - Invoice and notification processing
+- Inventory forecasting, restocking proposals and optional autonomous demo replenishment
+- Personalized refill predictions, reorder assistance and opt-in reminders
 
 ## Agent Architecture
 
@@ -64,6 +70,10 @@ The system integrates medicine identification, inventory verification, conversat
 | Order Management Agent | Coordinates simulated order progression |
 | Invoice Agent | Supports invoice generation |
 | Notification Agent | Handles notification workflows |
+| Intelligence Agent | Routes customer intelligence requests |
+| Refill / Reorder / Reminder Agents | Predict refill needs and support customer-authorized reorders and reminders |
+| Inventory Forecasting / Intelligence Agents | Analyze demand and stock |
+| Restocking / Autonomous Restocking Agents | Propose and optionally apply guarded simulated replenishment |
 
 ## System Architecture
 
@@ -83,7 +93,8 @@ flowchart TD
 
     I --> J[Checkout Validation]
     J --> K[Prescription Verification]
-    K --> L[Customer Payment Confirmation]
+    K --> U[Delivery Address Selection]
+    U --> L[Customer Address and Total Confirmation]
     L --> M[Razorpay Test Payment]
 
     M --> N[Order Fulfillment]
@@ -215,8 +226,8 @@ python -m scripts.setup_demo
 The setup script:
 
 - Initializes the base database.
-- Executes 13 database migrations.
-- Creates and verifies 27 required application tables.
+- Executes the configured database migrations.
+- Creates and verifies the required application tables.
 - Imports 100 synthetic catalogue products.
 - Creates one fictional checkout-enabled test product.
 - Checks database integrity and foreign-key consistency.
@@ -257,14 +268,20 @@ Register a customer account and open the AI assistant.
 Example request:
 
 ```text
-I want 2 Testamine 100 mg tablets.
+Add 2 DEMO Testamine 100 mg Tablet
 ```
 
 Follow the assistant's clarification and confirmation prompts.
 
 The assistant can identify the fictional product, check inventory, add it to the cart, validate checkout and request payment confirmation.
 
-Complete payment using the secure Razorpay test checkout interface.
+For conversational checkout, reply to the prompts to finish shopping, confirm checkout, select a saved or new address, and confirm the displayed address and total. Complete payment using the secure Razorpay test checkout interface.
+
+Manual alternative: browse the catalogue, choose quantities, review the cart, select delivery details and proceed to test payment. Prescription requirements apply to both paths.
+
+Voice alternative: open the voice assistant, grant microphone permission and speak the same requests. Review the recognized text and confirmation prompts before authorizing changes. Chat and voice share the cart but maintain separate pending confirmations.
+
+Saved addresses are managed in Profile; conversational new addresses are one-time choices. Existing orders retain their recorded delivery address.
 
 After successful payment, the demonstration system supports simulated order progression, order tracking and invoice generation.
 
@@ -303,6 +320,10 @@ Automatic progression is restricted to the demonstration environment and simulat
 - Invoice worker
 - Notification worker
 - Refund worker
+- Reminder worker (optional)
+- Inventory worker (optional)
+
+To enable simulated autonomous restocking, set `INVENTORY_WORKER_ENABLED=true` and `AUTO_RESTOCK_ENABLED=true` with `INVENTORY_MODE=DEMO`. The inventory worker interval must be at least 60 seconds. Keep these flags disabled for ordinary testing unless demonstrating replenishment.
 
 ## Safety and Security
 
@@ -315,6 +336,8 @@ The application includes safeguards for:
 - Explicit payment authorization
 - Confirmation expiration
 - Changed-cart detection
+- Customer-owned delivery choices and saved-address revalidation
+- Separate chat and voice confirmation state
 - Duplicate cart operations
 - Duplicate captured payments
 - Payment reconciliation
@@ -325,41 +348,20 @@ These safeguards are demonstration implementations and do not constitute clinica
 
 ## Regression Testing
 
-Run the verified standalone regression modules:
+The final V4 regression run executed 54 standalone test modules, each in a separate temporary project workspace with a SQLite backup. Do not execute database-mutating tests against the original customer database. Stop application workers, use test credentials and disable outgoing notifications before running tests. Database isolation alone does not isolate external APIs or absolute paths in configuration.
 
-```powershell
-python -m app.tests.test_medicine_matching_safety
-python -m app.tests.test_agent_payment_confirmation
-python -m app.tests.test_chat_payment_action
-python -m app.tests.test_confirmation_expiry
-```
-
-| Test Suite | Passed |
-|---|---:|
-| Medicine matching safety | 10 |
-| Agent payment confirmation | 18 |
-| Chat payment action | 4 |
-| Confirmation expiry | 15 |
-| Total | 47 |
-
-All 47 selected regression checks passed in an isolated fresh-database verification environment.
-
-Additional test modules are included in the repository. Some require specific fixtures or external services and should be reviewed before execution.
-
-## Verification Results
-
-| Verification | Result |
+| Verification | Reported result |
 |---|---|
-| Database migrations | 13/13 passed |
-| Required application tables | 27/27 verified |
-| Demonstration products | 101 |
-| SQLite integrity check | Passed |
-| Foreign-key violations | 0 |
-| Database overwrite protection | Passed |
-| Selected regression checks | 47/47 passed |
+| Regression modules completed successfully | 54/54 |
+| Failed modules / runner errors | 0 / 0 |
+| Original database file fingerprint unchanged | Yes |
+| Execution time | 156.1 seconds |
 | Python syntax compilation | Passed |
+| Git whitespace check | Passed |
+| Manual, chat and voice browser workflows | User-confirmed |
+| Order-address persistence browser check | User-confirmed |
 
-Manual and agentic ordering, test payment processing, simulated fulfillment and invoice generation were also exercised in an earlier isolated demonstration environment.
+These are results reported by the developer during V4 validation, not a new test run performed while preparing this document. Some modules are smoke checks rather than assertion-based tests; module success does not establish exhaustive coverage. Some require existing fixtures. Fresh-install compatibility must be checked separately.
 
 ## Privacy and Repository Safety
 
@@ -383,12 +385,14 @@ Only synthetic demonstration catalogue data is included.
 - Inventory quantities and delivery progression are simulated.
 - Real payment processing is not supported.
 - Payment requires explicit customer authorization.
-- Voice end-to-end verification remains pending.
+- Voice workflows were user-confirmed in the development environment; comprehensive multilingual and fresh-install voice testing remains outstanding.
 - Speech recognition requires locally provisioned model files.
 - Regulatory evidence must be provisioned separately.
 - Clean dependency installation in a new virtual environment remains unverified.
 - Browser checkout in the final fresh installation remains unverified.
-- The selected regression tests do not cover every application feature.
+- The regression modules do not cover every application feature.
+- Address entry checks do not establish postal deliverability.
+- Local HTTP session settings and legacy endpoints require a production security review.
 - The application is not intended for production pharmacy operations.
 
 ## Future Scope
