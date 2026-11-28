@@ -1,4 +1,46 @@
-# PharmAgent — Agentic AI Pharma System
+<div align="center">
+
+# PharmAgent
+### Agentic AI Pharma System
+
+**Shop manually. Order conversationally. Automate responsibly.**
+
+![Release](https://img.shields.io/badge/release-v4.0.0--demo-0891b2)
+![Python](https://img.shields.io/badge/Python-3.14.7-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-orchestration-176B87)
+![Ollama](https://img.shields.io/badge/Ollama-Llama%203.2-222222)
+![SQLite](https://img.shields.io/badge/SQLite-database-003B57?logo=sqlite)
+![Regression](https://img.shields.io/badge/regression%20modules-54%2F54%20reported-15803d)
+![Scope](https://img.shields.io/badge/scope-academic%20demo-orange)
+
+[Features](#key-features) · [Architecture](#system-architecture) · [Installation](#installation) · [Demo](#demonstration-workflow) · [Testing](#regression-testing) · [Limitations](#known-limitations)
+
+</div>
+
+> **Academic demonstration only.** Simulated inventory and fulfillment; Razorpay test mode. Not a licensed pharmacy or clinical decision system.
+
+## Project at a glance
+
+| 18 agent modules | 7 background workers | 54/54 regression modules | 3 shopping modes |
+| :---: | :---: | :---: | :---: |
+| Specialized responsibilities | Controlled automation | Reported V4 run | Manual, chat, voice |
+
+## Design principle
+
+The language model interprets customer intent; deterministic services enforce ownership, inventory, prescription and payment rules. Explicit customer confirmation gates payment. Agents are specialized software modules, not 18 independent LLMs.
+
+```mermaid
+flowchart LR
+    A[Manual shopping] --> D[Shared cart]
+    B[Chat] --> C[Supervisor and LangGraph]
+    V[Voice] --> C
+    C --> D
+    D --> E[Validation and confirmation]
+    E --> F[Test payment]
+    F --> G[Verified fulfillment]
+    G --> H[Tracking and invoices]
+```
 
 An academic final-year B.Tech Artificial Intelligence and Data Science project demonstrating an agent-powered pharmacy management and ordering system.
 
