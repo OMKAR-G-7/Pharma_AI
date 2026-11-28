@@ -206,6 +206,47 @@ def extract_explicit_order(
         )
 
 
+        # Preserve incomplete single-medicine requests
+    # when only the strength is missing.
+
+    missing_strength_match = re.fullmatch(
+        rf"(?P<quantity>{NUMBER_PATTERN})\s+"
+        r"(?P<medicine>DEMO\s+[A-Za-z]+"
+        r"(?:\s+[A-Za-z]+)*?)"
+        r"\s+"
+        r"(?P<unit>tablets?|capsules?)",
+        body,
+        flags=re.IGNORECASE
+    )
+
+    if (
+        missing_strength_match
+        and not is_multi_item_request(body)
+    ):
+
+        return OrderExtraction(
+            items=[
+                MedicineItem(
+                    medicine=missing_strength_match.group(
+                        "medicine"
+                    ).strip(),
+                    dosage=None,
+                    quantity=parse_quantity(
+                        missing_strength_match.group(
+                            "quantity"
+                        )
+                    ),
+                    unit=missing_strength_match.group(
+                        "unit"
+                    ).lower()
+                )
+            ],
+            needs_clarification=False,
+            clarification_question=None
+        )
+
+
+
     parts = re.split(
         r"\s*,?\s+\band\b\s+"
         rf"|,\s*(?={NUMBER_PATTERN}\s+DEMO\b)",

@@ -782,6 +782,42 @@ def order_handler(
             )
         }
 
+
+        # Preserve explicit DEMO orders with missing strength.
+    if len(result.items) == 1:
+
+        item = result.items[0]
+
+        if (
+            item.medicine.casefold().startswith("demo ")
+            and item.quantity is not None
+            and item.quantity > 0
+            and not item.dosage
+            and item.unit
+        ):
+
+            return {
+                "extracted_order": result,
+                "inventory_result": None,
+                "order_validation": None,
+                "pending_order": {
+                    "stage": "SELECT_STRENGTH",
+                    "medicine": item.medicine,
+                    "quantity": item.quantity,
+                    "form": item.unit,
+                    "strength": None,
+                    "strengths": [],
+                    "product_id": None,
+                    "missing_strength": True
+                },
+                "response": (
+                    f"You requested {item.quantity} "
+                    f"{item.medicine} {item.unit}.\n\n"
+                    "Which strength would you like?"
+                )
+            }
+
+
     # Step 3: Validate quantities
     missing_quantity = [
         item.medicine
@@ -1543,8 +1579,13 @@ def clarification_handler(
             }
 
         quantity_match = re.fullmatch(
+            r"(?:please\s+)?"
+            r"(?:actually,?\s+)?"
+            r"(?:i\s+(?:need|want|would\s+like)\s+"
+            r"|make\s+it\s+)?"
             rf"({NUMBER_PATTERN})"
-            r"(?:\s+(?:units?|tablets?|capsules?))?",
+            r"(?:\s+(?:units?|tablets?|capsules?))?"
+            r"(?:\s+please)?",
             answer
         )
 
@@ -1866,6 +1907,107 @@ def clarification_handler(
     # ============================================================
 
     if stage == "SELECT_STRENGTH":
+
+
+        if pending.get("missing_strength"):
+
+            answer = message.casefold().strip()
+            answer = answer.rstrip(".!।॥").strip()
+
+            if answer in {
+                "no", "cancel", "stop",
+                "never mind", "no thanks"
+            }:
+
+                return {
+                    "pending_order": None,
+                    "response": (
+                        "Medicine request cancelled. "
+                        "Nothing from this request was added."
+                    )
+                }
+
+            strength_match = re.fullmatch(
+                r"(?P<strength>[0-9]+(?:\.[0-9]+)?"
+                r"\s*(?:mcg|mg|ml|g))"
+                r"(?:\s*,?\s+"
+                rf"(?P<quantity>{NUMBER_PATTERN})"
+                r"(?:\s+(?:units?|tablets?|capsules?))?"
+                r")?",
+                answer
+            )
+
+            if strength_match is None:
+
+                return {
+                    "response": (
+                        f"Please specify the strength of {medicine}, "
+                        "such as 100 mg, or type cancel."
+                    )
+                }
+
+            selected_strength = re.sub(
+                r"(?<=\d)\s*(?=[a-z])",
+                " ",
+                strength_match.group("strength")
+            )
+
+            if strength_match.group("quantity"):
+
+                quantity = parse_quantity(
+                    strength_match.group("quantity")
+                )
+
+            query = " ".join(
+                part for part in [
+                    medicine,
+                    selected_strength,
+                    form
+                ]
+                if part
+            )
+
+            inventory = check_inventory(
+                medicine_name=query,
+                quantity=quantity
+            )
+
+            if (
+                inventory.get("status") != "AVAILABLE"
+                or inventory.get("match_method") not in {
+                    "EXACT", "NORMALIZED"
+                }
+                or not inventory.get("product_id")
+                or not inventory.get("product_name")
+            ):
+
+                return {
+                    "response": (
+                        f"I couldn't verify {query} "
+                        f"for {quantity} units. "
+                        "Please check the strength or quantity, "
+                        "or type cancel. No substitute has been added."
+                    )
+                }
+
+            return {
+                "pending_order": {
+                    **pending,
+                    "missing_strength": False,
+                    "stage": "CONFIRM_PRODUCT",
+                    "strength": selected_strength,
+                    "quantity": quantity,
+                    "product_id": inventory["product_id"],
+                    "product_name": inventory["product_name"],
+                    "action_id": str(uuid4())
+                },
+                "response": (
+                    f"I found {inventory['product_name']}.\n\n"
+                    f"Quantity: {quantity}\n\n"
+                    "Would you like to add this product "
+                    "to your cart? (yes/no)"
+                )
+            }
 
         selected_strength = extract_strength(message)
 
