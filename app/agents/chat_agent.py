@@ -293,6 +293,7 @@ Return only the OrderExtraction schema.
 
 class ChatState(TypedDict):
 
+
     messages: Annotated[
         list[BaseMessage],
         add_messages
@@ -307,6 +308,8 @@ class ChatState(TypedDict):
     order_validation: OrderValidationResult | None
 
     pending_order: dict | None
+
+    reorder_snapshot: list[dict] | None
 
     response: str
 
@@ -1571,6 +1574,25 @@ def clarification_handler(
             medicine_name=query,
             quantity=selected_quantity
         )
+
+        if pending.get("reorder_product_id") is not None:
+
+            if (
+                inventory.get("status") != "AVAILABLE"
+                or inventory.get("product_id")
+                    != pending["reorder_product_id"]
+                or inventory.get("product_name")
+                    != pending.get("product_name")
+            ):
+
+                return {
+                    "response": (
+                        "The exact previously purchased product "
+                        "could not be verified for this quantity. "
+                        "Please try another quantity or type cancel. "
+                        "No substitute has been added."
+                    )
+                }
 
         updated_pending = {
             **pending,

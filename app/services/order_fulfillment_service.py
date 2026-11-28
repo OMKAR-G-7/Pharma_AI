@@ -10,6 +10,9 @@ from app.services.prescription_usage_service import (
 from app.config import INVENTORY_MODE
 from app.services.notification_service import queue_notification
 
+from app.services.reconciliation_guard_service import (
+    ensure_no_reconciliation_hold
+)
 
 DB_PATH = (
     Path(__file__).resolve().parents[2]
@@ -51,6 +54,12 @@ def fulfill_order(order_id: int, customer_id: str):
 
             if order is None:
                 raise ValueError("Order not found.")
+
+            ensure_no_reconciliation_hold(
+                conn=conn,
+                order_id=order_id,
+                cart_id=order["cart_id"]
+            )
 
             # Prevent duplicate fulfillment.
 

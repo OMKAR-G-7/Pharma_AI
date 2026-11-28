@@ -40,10 +40,113 @@
   <section class="card"><div class="card-head"><h2>Recent orders</h2><a href="order-history.html" class="btn btn-ghost btn-sm">View all</a></div><div id="recentOrders"></div></section>
   <section class="card"><div class="card-head"><h2>Frequently ordered</h2></div><div id="frequent"></div></section>
 </div>
+
+
+<h2>Personalized Medicine Assistant</h2>
+
+<div class="cols-2">
+
+    <section class="card">
+
+        <div class="card-head">
+            <h2>
+                <i class="fa-solid fa-chart-line"></i>
+                Predicted Refills
+            </h2>
+        </div>
+
+        <div id="refillPredictions">
+            Loading predictions...
+        </div>
+
+        <p class="text-muted">
+            Estimated purchasing patterns, not medication schedules.
+        </p>
+
+    </section>
+
+    <section class="card">
+
+        <div class="card-head">
+            <h2>
+                <i class="fa-solid fa-bell"></i>
+                Refill Reminders
+            </h2>
+        </div>
+
+        <form id="refillPreferencesForm">
+
+            <label>
+                <input type="checkbox"
+                       id="refillEnabled"
+                       disabled>
+                Enable in-app refill reminders
+            </label>
+
+            <div class="form-group">
+
+                <label for="refillDays">
+                    Remind me before estimated repurchase
+                </label>
+
+                <input type="number"
+                       id="refillDays"
+                       min="0"
+                       max="30"
+                       value="3"
+                       required
+                       disabled>
+
+            </div>
+
+            <button type="submit"
+                    id="saveRefillPreferences"
+                    class="btn btn-primary btn-sm"
+                    disabled>
+                Save preferences
+            </button>
+
+        </form>
+
+        <div id="refillReminders">
+            Loading reminders...
+        </div>
+
+    </section>
+
+</div>
+
+<section class="card">
+
+    <div class="card-head">
+
+        <h2>
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            Personalized Reordering
+        </h2>
+
+        <a href="chat.html"
+           class="btn btn-primary btn-sm">
+            Ask AI Assistant
+        </a>
+
+    </div>
+
+    <div id="reorderRecommendations">
+        Loading previous purchases...
+    </div>
+
+    <p class="text-muted">
+        Based on verified previous purchases.
+        All new orders require current pharmacy validation.
+    </p>
+
+</section>
     </main>
   </div>
 </div>
 <script src="/static/js/common.js"></script>
 <script src="/static/js/dashboard.js"></script>
+<script src="/static/js/intelligence-dashboard.js?v=1"></script>
 </body>
 </html>

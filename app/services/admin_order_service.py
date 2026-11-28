@@ -11,6 +11,9 @@ from app.config import (
 
 from app.services.notification_service import queue_notification
 
+from app.services.reconciliation_guard_service import (
+    ensure_no_reconciliation_hold
+)
 
 ORDER_TRANSITIONS = {
     "PROCESSING": "PACKED",
@@ -307,6 +310,24 @@ def update_admin_order_status(
                         "Automatic order management is disabled."
                     )
 
+
+                system_account = conn.execute("""
+                    SELECT customer_id
+
+                    FROM customers
+
+                    WHERE customer_id = ?
+                      AND role = 'SYSTEM'
+                      AND password_hash IS NULL
+                """, (admin_id,)).fetchone()
+
+                if system_account is None:
+
+                    raise PermissionError(
+                        "Invalid system agent identity."
+                    )
+
+
                 automation = conn.execute("""
                     SELECT order_id
                     FROM order_automation
@@ -335,6 +356,12 @@ def update_admin_order_status(
 
             if not order:
                 raise ValueError("Order not found.")
+
+            ensure_no_reconciliation_hold(
+                conn=conn,
+                order_id=order_id,
+                cart_id=order["cart_id"]
+            )
 
             current_status = order["order_status"]
 

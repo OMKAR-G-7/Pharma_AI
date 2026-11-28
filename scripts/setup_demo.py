@@ -28,6 +28,10 @@ MIGRATIONS = [
     "app.database.migrate_order_automation",
     "app.database.migrate_invoice_management",
     "app.database.migrate_notifications",
+    "app.database.migrate_advanced_intelligence",
+    "app.database.migrate_inventory_intelligence",
+    "app.database.migrate_inventory_automation",
+    "app.database.migrate_agent_activity",
     "app.migrations.enforce_unique_active_cart",
     "app.migrations.enforce_payment_integrity",
 ]
@@ -59,6 +63,12 @@ REQUIRED_TABLES = {
     "notifications",
     "inventory_adjustments",
     "medicine_purchase_costs",
+    "inventory_forecasts",
+    "restock_proposals",
+    "refill_preferences",
+    "refill_predictions",
+    "refill_reminders",
+    "agent_activity"
     "order_item_costs",
     "operating_expenses",
 }

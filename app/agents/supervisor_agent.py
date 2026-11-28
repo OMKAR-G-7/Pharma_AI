@@ -49,6 +49,17 @@ from contextlib import closing
 
 from app.database.db import get_connection
 
+from app.agents.intelligence_agent import intelligence_agent
+
+from app.services.reorder_workflow_service import (
+    process_reorder_request
+)
+
+from app.services.agent_monitor import monitor_agent
+
+
+
+
 
 logger = logging.getLogger(__name__)
 
@@ -223,6 +234,10 @@ class SupervisorAgent:
             }
 
 
+    @monitor_agent(
+        "SupervisorAgent",
+        "PROCESS_MESSAGE"
+    )
     def process_message(
         self,
         message,
@@ -286,6 +301,7 @@ class SupervisorAgent:
                             AIMessage(content=response_text)
                         ],
                         "pending_order": None,
+                        "reorder_snapshot": None,
                         "intent": None,
                         "extracted_order": None,
                         "inventory_result": None,
@@ -356,6 +372,7 @@ class SupervisorAgent:
                                 AIMessage(content=response_text)
                             ],
                             "pending_order": None,
+                            "reorder_snapshot": None,
                             "intent": None,
                             "extracted_order": None,
                             "inventory_result": None,
@@ -418,6 +435,96 @@ class SupervisorAgent:
             # ============================================
 
             tracking_started = perf_counter()
+
+
+                        # PERSONALIZED REORDER WORKFLOW
+
+            reorder_result = process_reorder_request(
+                message=normalized_message,
+                customer_id=customer_id,
+                previous_state=previous_state,
+                previous_pending=previous_pending
+            )
+
+            if reorder_result is not None:
+
+                response_text = reorder_result["response"]
+
+                next_pending = reorder_result["pending_order"]
+
+                chat_graph.update_state(
+                    config,
+                    {
+                        "messages": [
+                            HumanMessage(content=message),
+                            AIMessage(content=response_text)
+                        ],
+
+                        "pending_order": next_pending,
+
+                        "reorder_snapshot":
+                            reorder_result["reorder_snapshot"],
+
+                        "response": response_text
+                    }
+                )
+
+                return {
+                    "response": response_text,
+
+                    "intent": None,
+
+                    "stage": (
+                        next_pending.get("stage")
+                        if next_pending else None
+                    ),
+
+                    "action": None
+                }
+
+
+
+            # Invalidate reorder lists after unrelated requests.
+
+            if previous_state.get("reorder_snapshot") is not None:
+
+                chat_graph.update_state(
+                    config,
+                    {
+                        "reorder_snapshot": None
+                    }
+                )
+
+            # CUSTOMER INTELLIGENCE AGENT
+
+            intelligence_response = intelligence_agent.process(
+                message=normalized_message,
+                customer_id=customer_id,
+                pending_stage=previous_stage,
+                source=source
+            )
+
+            if intelligence_response is not None:
+
+                chat_graph.update_state(
+                    config,
+                    {
+                        "messages": [
+                            HumanMessage(content=message),
+                            AIMessage(
+                                content=intelligence_response
+                            )
+                        ],
+                        "response": intelligence_response
+                    }
+                )
+
+                return {
+                    "response": intelligence_response,
+                    "intent": None,
+                    "stage": previous_stage,
+                    "action": None
+                }
 
             tracking_response = OrderTrackingAgent().process(
                 message=normalized_message,
@@ -1134,7 +1241,8 @@ class SupervisorAgent:
                     "response": response_text,
                     "intent": None,
                     "stage": current_pending.get("stage"),
-                    "action": None
+                    "action": None,
+                    "decision": "SERVICE_UNAVAILABLE"
                 }
 
             intent = result.get("intent")

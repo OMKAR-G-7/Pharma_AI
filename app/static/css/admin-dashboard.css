@@ -463,3 +463,68 @@
         justify-content: center;
     }
 }
+
+/* Agent Activity Dashboard */
+
+#agent-activity .table-card {
+    margin-bottom: 24px;
+}
+
+#agent-activity .table-wrapper {
+    overflow-x: auto;
+}
+
+#agent-activity th,
+#agent-activity td {
+    vertical-align: top;
+    padding: 14px 12px;
+}
+
+#agent-activity td {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+#agent-activity .status-pill.SUCCESS {
+    background: #dcfce7;
+    color: #166534;
+}
+
+#agent-activity .status-pill.FAILED {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+#agent-activity .status-pill.REVIEW_REQUIRED {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+#agent-activity .status-pill.SKIPPED {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+#agent-activity #aa-history-table td:nth-child(6) {
+    min-width: 240px;
+    white-space: normal;
+}
+
+#agent-activity #aa-history-table td:nth-child(8) {
+    min-width: 220px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+#agent-activity #aa-message {
+    font-size: 13px;
+    margin: 12px 0;
+}
+
+#agent-activity #aa-page-info {
+    font-size: 13px;
+}
+
+#agent-activity .inventory-pagination {
+    margin-top: 20px;
+}

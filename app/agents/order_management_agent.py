@@ -13,6 +13,7 @@ from app.services.admin_order_service import (
     update_admin_order_status
 )
 
+from app.services.agent_monitor import monitor_agent
 
 SYSTEM_AGENT_ID = "SYSTEM_ORDER_AGENT"
 
@@ -187,10 +188,11 @@ class OrderManagementAgent:
 
             return [dict(row) for row in rows]
 
+    @monitor_agent("OrderManagementAgent", "PROCESS_ORDERS")
     def process_order(self, order):
 
         if not self.is_enabled():
-            return None
+            return {"decision": "DISABLED"}
 
         order_id = order["order_id"]
 
@@ -207,7 +209,7 @@ class OrderManagementAgent:
                 "Order is no longer eligible for automatic progression."
             )
 
-            return None
+            return {"decision": "REVIEW_REQUIRED"}
 
         return update_admin_order_status(
             order_id=order_id,

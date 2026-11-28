@@ -33,9 +33,10 @@ def process_order_management_cycle():
             if result:
 
                 logger.info(
-                    "Order Management Agent: order %s -> %s",
+                    "Order Management Agent: order %s -> %s (%s)",
                     order["order_id"],
-                    result["order_status"]
+                    result.get("order_status", "UNCHANGED"),
+                    result.get("decision", "UNKNOWN")
                 )
 
         except (ValueError, PermissionError) as error:

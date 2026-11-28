@@ -149,6 +149,52 @@ from app.services.cart_service import clear_cart
 from app.services.cart_service import get_checkout_snapshot
 
 
+from app.agents.refill_agent import refill_agent
+from app.agents.reorder_agent import reorder_agent
+
+from app.services.refill_persistence_service import (
+    refresh_customer_predictions,
+    get_saved_predictions
+)
+
+from app.services.refill_reminder_service import (
+    get_reminder_preferences,
+    update_reminder_preferences,
+    get_customer_reminders,
+    dismiss_reminder
+)
+
+from app.workers.reminder_worker import (
+    start_reminder_worker,
+    stop_reminder_worker
+)
+
+from app.workers.inventory_worker import (
+    start_inventory_worker,
+    stop_inventory_worker
+)
+
+
+from app.agents.inventory_intelligence_agent import (
+    inventory_intelligence_agent
+)
+
+from app.services.inventory_intelligence_service import (
+    get_inventory_intelligence
+)
+
+from app.services.restocking_service import (
+    apply_restock_proposal,
+    reject_restock_proposal
+)
+
+from app.services.agent_activity_service import (
+    get_agent_activity,
+    get_agent_statistics
+)
+
+from fastapi import Response
+
 load_dotenv()
 
 
@@ -244,6 +290,8 @@ def startup():
     start_order_management_worker()
     start_invoice_worker()
     start_notification_worker()
+    start_reminder_worker()
+    start_inventory_worker()
 
 @app.on_event("shutdown")
 def shutdown_refund_worker():
@@ -252,6 +300,8 @@ def shutdown_refund_worker():
     stop_order_management_worker()
     stop_invoice_worker()
     stop_notification_worker()
+    stop_reminder_worker()
+    stop_inventory_worker()
 
 # ==========================================
 # ROOT
@@ -2890,6 +2940,47 @@ def admin_dashboard(request: Request):
     )
 
 
+
+@app.get("/admin/api/agent-activity")
+def admin_agent_activity(
+    response: Response,
+    agent_name: str = "ALL",
+    status: str = "ALL",
+    limit: int = 50,
+    offset: int = 0,
+    admin_id=Depends(require_admin)
+):
+
+    response.headers["Cache-Control"] = "no-store"
+
+    try:
+
+        return get_agent_activity(
+            agent_name=agent_name,
+            status=status,
+            limit=limit,
+            offset=offset
+        )
+
+    except ValueError as error:
+
+        raise HTTPException(
+            status_code=400,
+            detail=str(error)
+        )
+
+
+@app.get("/admin/api/agent-activity/statistics")
+def admin_agent_statistics(
+    response: Response,
+    admin_id=Depends(require_admin)
+):
+
+    response.headers["Cache-Control"] = "no-store"
+
+    return get_agent_statistics()
+
+
 @app.get("/admin/api/dashboard")
 def admin_dashboard_api(
     response: Response,
@@ -3035,6 +3126,98 @@ def admin_purchase_cost(
             detail=str(error)
         )
 
+
+
+# ==========================================
+# INVENTORY INTELLIGENCE
+# ==========================================
+
+@app.get("/admin/api/inventory-intelligence")
+def admin_inventory_intelligence(
+    response: Response,
+    admin_id: str = Depends(require_admin)
+):
+
+    response.headers["Cache-Control"] = "no-store"
+
+    return get_inventory_intelligence()
+
+
+@app.post("/admin/api/inventory-intelligence/run")
+def admin_run_inventory_intelligence(
+    response: Response,
+    admin_id: str = Depends(require_admin)
+):
+
+    response.headers["Cache-Control"] = "no-store"
+
+    return inventory_intelligence_agent.run_cycle()
+
+
+@app.post(
+    "/admin/api/restocking/{proposal_id}/approve"
+)
+def admin_approve_restock(
+    proposal_id: int,
+    response: Response,
+    admin_id: str = Depends(require_admin)
+):
+
+    response.headers["Cache-Control"] = "no-store"
+
+    try:
+
+        return apply_restock_proposal(
+            proposal_id,
+            admin_id
+        )
+
+    except PermissionError as error:
+
+        raise HTTPException(
+            status_code=403,
+            detail=str(error)
+        )
+
+    except ValueError as error:
+
+        raise HTTPException(
+            status_code=409,
+            detail=str(error)
+        )
+
+
+@app.post(
+    "/admin/api/restocking/{proposal_id}/reject"
+)
+def admin_reject_restock(
+    proposal_id: int,
+    response: Response,
+    admin_id: str = Depends(require_admin)
+):
+
+    response.headers["Cache-Control"] = "no-store"
+
+    try:
+
+        return reject_restock_proposal(
+            proposal_id,
+            admin_id
+        )
+
+    except PermissionError as error:
+
+        raise HTTPException(
+            status_code=403,
+            detail=str(error)
+        )
+
+    except ValueError as error:
+
+        raise HTTPException(
+            status_code=409,
+            detail=str(error)
+        )
 
 # ==========================================
 # ADMIN ORDER MANAGEMENT
@@ -3374,3 +3557,139 @@ def download_customer_invoice(
             "Cache-Control": "private, no-store"
         }
     )
+
+
+
+# ==========================================
+# CUSTOMER INTELLIGENCE APIs
+# ==========================================
+
+
+class RefillPreferenceRequest(BaseModel):
+
+    reminders_enabled: bool = Field(strict=True)
+
+    reminder_days_before: int = Field(
+        default=3,
+        strict=True,
+        ge=0,
+        le=30
+    )
+
+
+@app.get("/user/api/refill/predictions")
+def customer_refill_predictions(
+    response: Response,
+    customer_id: str = Depends(
+        require_tracking_customer
+    )
+):
+
+    response.headers["Cache-Control"] = "no-store"
+
+    return refill_agent.analyze_customer(
+        customer_id
+    )
+
+
+@app.get("/user/api/refill/recommendations")
+def customer_reorder_recommendations(
+    response: Response,
+    customer_id: str = Depends(
+        require_tracking_customer
+    )
+):
+
+    response.headers["Cache-Control"] = "no-store"
+
+    return reorder_agent.analyze_customer(
+        customer_id
+    )
+
+
+@app.get("/user/api/refill/preferences")
+def customer_refill_preferences(
+    response: Response,
+    customer_id: str = Depends(
+        require_tracking_customer
+    )
+):
+
+    response.headers["Cache-Control"] = "no-store"
+
+    return get_reminder_preferences(
+        customer_id
+    )
+
+
+@app.put("/user/api/refill/preferences")
+def save_customer_refill_preferences(
+    data: RefillPreferenceRequest,
+    response: Response,
+    customer_id: str = Depends(
+        require_tracking_customer
+    )
+):
+
+    response.headers["Cache-Control"] = "no-store"
+
+    return update_reminder_preferences(
+        customer_id=customer_id,
+        enabled=data.reminders_enabled,
+        days_before=data.reminder_days_before
+    )
+
+
+@app.get("/user/api/refill/reminders")
+def customer_refill_reminders(
+    response: Response,
+    customer_id: str = Depends(
+        require_tracking_customer
+    )
+):
+
+    response.headers["Cache-Control"] = "no-store"
+
+    reminders = get_customer_reminders(
+        customer_id
+    )
+
+    return {
+        "total": len(reminders),
+        "reminders": reminders
+    }
+
+
+@app.post("/user/api/refill/reminders/{reminder_id}/dismiss")
+def dismiss_customer_refill_reminder(
+    reminder_id: int,
+    response: Response,
+    customer_id: str = Depends(
+        require_tracking_customer
+    )
+):
+
+    response.headers["Cache-Control"] = "no-store"
+
+    if not 0 < reminder_id <= 9223372036854775807:
+
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid reminder ID."
+        )
+
+    dismissed = dismiss_reminder(
+        customer_id,
+        reminder_id
+    )
+
+    if not dismissed:
+
+        raise HTTPException(
+            status_code=404,
+            detail="Reminder not found."
+        )
+
+    return {
+        "message": "Reminder dismissed successfully."
+    }

@@ -49,3 +49,43 @@ if (
     raise ValueError(
         "Automatic simulated delivery requires DEMO mode."
     )
+
+
+# Inventory intelligence automation
+
+INVENTORY_WORKER_ENABLED = (
+    os.getenv(
+        "INVENTORY_WORKER_ENABLED",
+        "false"
+    ).strip().lower() == "true"
+)
+
+AUTO_RESTOCK_ENABLED = (
+    os.getenv(
+        "AUTO_RESTOCK_ENABLED",
+        "false"
+    ).strip().lower() == "true"
+)
+
+INVENTORY_WORKER_INTERVAL = int(
+    os.getenv("INVENTORY_WORKER_INTERVAL", "300")
+)
+
+if INVENTORY_WORKER_INTERVAL < 60:
+    raise ValueError(
+        "Inventory worker interval must be at least 60 seconds."
+    )
+
+if (
+    INVENTORY_WORKER_ENABLED or AUTO_RESTOCK_ENABLED
+) and INVENTORY_MODE != "DEMO":
+
+    raise ValueError(
+        "Inventory automation requires DEMO mode."
+    )
+
+if AUTO_RESTOCK_ENABLED and not INVENTORY_WORKER_ENABLED:
+
+    raise ValueError(
+        "Automatic restocking requires the inventory worker."
+    )
