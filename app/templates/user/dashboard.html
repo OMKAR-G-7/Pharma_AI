@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -12,6 +12,8 @@
 <link rel="stylesheet" href="/static/css/style.css">
 <link rel="stylesheet" href="/static/css/components.css">
 <link rel="stylesheet" href="/static/css/dashboard.css">
+<link rel="stylesheet" href="/static/css/premium.css?v=3">
+<script src="/static/js/premium.js?v=1"></script>
 </head>
 <body data-page="dashboard" data-portal="user" data-title="Dashboard">
 <div class="app-shell">
@@ -30,14 +32,14 @@
 <div class="stat-grid" id="statGrid"></div>
 <h2>Quick actions</h2>
 <div class="quick-grid">
-  <a class="quick" href="chat.html"><div class="ic"><i class="fa-solid fa-robot"></i></div><strong>AI Health Assistant</strong><span>Ask about medicines &amp; orders</span></a>
-  <a class="quick" href="voice-assistant.html"><div class="ic"><i class="fa-solid fa-microphone-lines"></i></div><strong>Voice Assistant</strong><span>Speak your command</span></a>
-  <a class="quick" href="upload-prescription.html"><div class="ic"><i class="fa-solid fa-file-medical"></i></div><strong>Upload Prescription</strong><span id="rxShortcut"></span></a>
-  <a class="quick" href="medicine-search.html"><div class="ic"><i class="fa-solid fa-pills"></i></div><strong>Find Medicines</strong><span>Browse the catalogue</span></a>
-  <a class="quick" href="order-summary.html"><div class="ic"><i class="fa-solid fa-cart-shopping"></i></div><strong>My Cart</strong><span>Review &amp; checkout</span></a>
+  <a class="quick" href="/user/chat"><div class="ic"><i class="fa-solid fa-robot"></i></div><strong>AI Health Assistant</strong><span>Ask about medicines &amp; orders</span></a>
+  <a class="quick" href="/user/voice"><div class="ic"><i class="fa-solid fa-microphone-lines"></i></div><strong>Voice Assistant</strong><span>Speak your command</span></a>
+  <a class="quick" href="/user/upload-prescription"><div class="ic"><i class="fa-solid fa-file-medical"></i></div><strong>Upload Prescription</strong><span id="rxShortcut"></span></a>
+  <a class="quick" href="/medicines-page"><div class="ic"><i class="fa-solid fa-pills"></i></div><strong>Find Medicines</strong><span>Browse the catalogue</span></a>
+  <a class="quick" href="/user/cart"><div class="ic"><i class="fa-solid fa-cart-shopping"></i></div><strong>My Cart</strong><span>Review &amp; checkout</span></a>
 </div>
 <div class="cols-2">
-  <section class="card"><div class="card-head"><h2>Recent orders</h2><a href="order-history.html" class="btn btn-ghost btn-sm">View all</a></div><div id="recentOrders"></div></section>
+  <section class="card"><div class="card-head"><h2>Recent orders</h2><a href="/user/orders" class="btn btn-ghost btn-sm">View all</a></div><div id="recentOrders"></div></section>
   <section class="card"><div class="card-head"><h2>Frequently ordered</h2></div><div id="frequent"></div></section>
 </div>
 
@@ -125,7 +127,7 @@
             Personalized Reordering
         </h2>
 
-        <a href="chat.html"
+        <a href="/user/chat"
            class="btn btn-primary btn-sm">
             Ask AI Assistant
         </a>

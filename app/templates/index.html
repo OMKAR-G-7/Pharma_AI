@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="/static/css/style.css">
 <link rel="stylesheet" href="/static/css/components.css">
+<link rel="stylesheet" href="/static/css/premium.css?v=1">
 </head>
 <body data-page="landing" class="landing">
 
@@ -49,12 +50,12 @@
     <div class="hero-visual" aria-hidden="true">
       <div class="mock-card mock-chat">
         <header><span class="logo-mark"><i class="fa-solid fa-robot"></i></span> AI Health Assistant</header>
-        <div class="bubble-m u">Is paracetamol in stock?</div>
-        <div class="bubble-m a">Yes — Paracetamol 500 mg is available.
-          <div class="mock-med"><i class="fa-solid fa-tablets"></i><div><strong>Paracetamol Tablets</strong><br><span style="color:#5d6b86">Strip of 15 · ₹32</span></div></div>
+        <div class="bubble-m u">Is the demo medicine available?</div>
+        <div class="bubble-m a">Example: the requested demo product is available.
+          <div class="mock-med"><i class="fa-solid fa-tablets"></i><div><strong>DEMO Testamine Tablets</strong><br><span style="color:#5d6b86">Fictional product | Illustrative preview</span></div></div>
         </div>
         <div class="bubble-m u">Show my orders</div>
-        <div class="bubble-m a">Your latest order is on its way.</div>
+        <div class="bubble-m a">Example: your order status is available.</div>
       </div>
       <div class="mock-card mock-stat"><span class="ic"><i class="fa-solid fa-boxes-stacked"></i></span><div><strong>Live inventory</strong><small>Synced across portals</small></div></div>
       <div class="mock-card mock-voice"><span class="mic"><i class="fa-solid fa-microphone"></i></span><div class="wave"><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -64,13 +65,13 @@
 
 <section class="l-section" id="features">
   <div class="l-wrap">
-    <div class="sec-head"><h2>Everything a modern pharmacy platform needs</h2><p>Eight connected features built with plain HTML, CSS and JavaScript.</p></div>
+    <div class="sec-head"><h2>Everything a modern pharmacy platform needs</h2><p>Connected AI agents, pharmacy services and intelligent automation.</p></div>
     <div class="feat-grid">
-      <div class="feat"><div class="ic"><i class="fa-solid fa-robot"></i></div><h3>AI Health Assistant</h3><p>Chat to search medicines, check stock and find your orders.<p>Designed to integrate with the backend LangGraph AI assistant for intelligent pharmacy interactions.</p></div>
-      <div class="feat"><div class="ic"><i class="fa-solid fa-microphone-lines"></i></div><h3>Voice Assistant</h3><p>Speak commands such as “search for paracetamol” and hear answers using the browser Web Speech API.</p></div>
+      <div class="feat"><div class="ic"><i class="fa-solid fa-robot"></i></div><h3>AI Health Assistant</h3><p>Chat to search medicines, check stock and find your orders.</p><p>Powered by LangGraph and locally running AI models for pharmacy interactions.</p></div>
+      <div class="feat"><div class="ic"><i class="fa-solid fa-microphone-lines"></i></div><h3>Voice Assistant</h3><p>Speak commands such as “search for paracetamol” and hear answers using local Faster Whisper speech recognition and browser speech synthesis.</p></div>
       <div class="feat"><div class="ic"><i class="fa-solid fa-file-medical"></i></div><h3>Prescription Upload</h3><p>Drag-and-drop images or PDFs and follow the review status from upload to decision.</p></div>
       <div class="feat"><div class="ic"><i class="fa-solid fa-pills"></i></div><h3>Medicine Catalogue</h3><p>Search, filter and sort the pharmacy catalogue with clear prescription-required labels.</p></div>
-      <div class="feat"><div class="ic"><i class="fa-solid fa-cart-shopping"></i></div><h3>Cart &amp; Checkout</h3<p>Database-backed shopping cart, checkout validation and Razorpay test payments.</p></div>
+      <div class="feat"><div class="ic"><i class="fa-solid fa-cart-shopping"></i></div><h3>Cart &amp; Checkout</h3><p>Database-backed shopping cart, checkout validation and Razorpay test payments.</p></div>
       <div class="feat"><div class="ic"><i class="fa-solid fa-truck-fast"></i></div><h3>Order Tracking</h3><p>Follow every order from placed to delivered and reorder past purchases in one click.</p></div>
       <div class="feat"><div class="ic"><i class="fa-solid fa-warehouse"></i></div><h3>Inventory Management</h3><p>Admins add, edit and restock medicines. Changes show up in the catalogue immediately.</p></div>
       <div class="feat"><div class="ic"><i class="fa-solid fa-chart-pie"></i></div><h3>Admin Analytics</h3><p>Sales trends, low-stock alerts, order status and prescription queues from one dashboard.</p></div>
@@ -80,10 +81,10 @@
 
 <section class="l-section alt" id="how">
   <div class="l-wrap">
-    <div class="sec-head"><h2>How the demo works</h2><p>Both portals share one browser-based data layer, so every action is visible on both sides.</p></div>
+    <div class="sec-head"><h2>How the demo works</h2><p>Customer, pharmacist and administration workflows share a database-backed pharmacy system.</p></div>
     <div class="steps">
       <div class="step"><h3>Customer orders</h3><p>Search medicines, upload a prescription, add to cart and place a simulated order.</p></div>
-      <div class="step"><h3>Admin processes</h3><p>The pharmacy admin reviews prescriptions, updates order status and manages stock.</p></div>
+      <div class="step"><h3>Admin processes</h3><p>Pharmacists review prescriptions while administrators and agents manage inventory and orders.</p></div>
       <div class="step"><h3>Customer is notified</h3><p>Order history and prescription status update automatically.</p></div>
     </div>
   </div>
@@ -100,7 +101,7 @@
       </div>
       <div class="portal admin">
         <h3><i class="fa-solid fa-user-shield"></i> Admin portal</h3>
-        <ul><li><i class="fa-solid fa-check"></i> Analytics dashboard with charts</li><li><i class="fa-solid fa-check"></i> Inventory, orders and prescriptions</li><li><i class="fa-solid fa-check"></i> Reset demo data anytime</li></ul>
+        <ul><li><i class="fa-solid fa-check"></i> Analytics dashboard with charts</li><li><i class="fa-solid fa-check"></i> Inventory, orders and prescriptions</li><li><i class="fa-solid fa-check"></i> Monitor AI agent activity and inventory forecasts</li></ul>
         <div class="actions"><a href="/admin/login" class="btn btn-light">Admin Login</a></div>
       </div>
     </div>

@@ -43,6 +43,47 @@ App.page('voice-assistant', () => {
 
     $('#transcript').before(meter);
 
+    const visualizer = document.createElement("div");
+
+    visualizer.className = "voice-visualizer";
+    visualizer.setAttribute("aria-hidden", "true");
+
+    const bars = Array.from({ length: 32 }, () => {
+
+        const bar = document.createElement("span");
+
+        visualizer.append(bar);
+
+        return bar;
+    });
+
+    meter.before(visualizer);
+
+    const levelLabel = document.createElement("div");
+
+    levelLabel.className = "voice-level-label";
+    levelLabel.textContent = "Microphone level";
+
+    visualizer.before(levelLabel);
+
+    function updateVisualizer(level) {
+
+        level = Math.max(0, Math.min(1, level));
+
+        bars.forEach((bar, index) => {
+
+            const center = (bars.length - 1) / 2;
+
+            const weight =
+                1 - Math.abs(index - center) / center;
+
+            const height =
+                6 + level * 52 * (0.2 + weight * 0.8);
+
+            bar.style.height = `${height}px`;
+        });
+    }
+
 
     function state(s, label, sub = '') {
 
@@ -128,6 +169,7 @@ App.page('voice-assistant', () => {
         c.ctx.close().catch(() => {});
 
         meter.value = 0;
+        updateVisualizer(0);
 
         if (capture === c) {
             capture = null;
@@ -783,6 +825,8 @@ speechStartedAt: 0,
                     1,
                     rms * 8
                 );
+
+                updateVisualizer(meter.value);
 
                                 // Adaptive speech activity detection
 

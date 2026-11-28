@@ -495,6 +495,10 @@ App.page('chat', () => {
             busy = false;
             sendBtn.disabled = false;
             input.focus();
+
+            window.dispatchEvent(
+                new Event("pharmagent:cart-updated")
+            );
         }
     }
 

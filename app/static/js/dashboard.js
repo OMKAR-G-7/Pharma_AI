@@ -333,7 +333,7 @@ App.page("dashboard", async () => {
 
         if (rxShortcut) {
             rxShortcut.textContent =
-                "Prescription management is not connected yet.";
+                "Upload prescriptions and track verification.";
         }
 
     } catch (error) {
