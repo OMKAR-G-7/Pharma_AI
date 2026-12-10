@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Agentic AI Pharma System — final-year B.Tech AI &amp; Data Science project (frontend demo).">
+<title>Prescriptions · Agentic AI Pharma System</title>
+<link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body data-page="prescriptions" data-portal="admin" data-title="Prescriptions">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <div class="app-main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content" id="main">
+
+<div class="alert alert-warning mb-2"><i class="fa-solid fa-triangle-exclamation"></i><div><strong>Demo review only.</strong> Approving here updates the customer’s status in this browser. It is not real medical authorisation — real pharmacies require verification by a registered pharmacist.</div></div>
+<div class="page-head"><div><h2 class="mb-0">Prescription review</h2><p id="count"></p></div></div>
+<div class="filter-chips mb-2" id="statusChips"></div>
+<div class="rx-admin-grid" id="rxGrid"></div>
+    </main>
+  </div>
+</div>
+<script src="../assets/js/catalog-data.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/orders.js"></script>
+<script src="../assets/js/medicines.js"></script>
+<script src="../assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+# Backend framework
+fastapi
+uvicorn
+starlette
+pydantic
+email-validator
+python-dotenv
+python-multipart
+jinja2
+
+# Authentication and session management
+argon2-cffi
+itsdangerous
+
+# Agentic AI
+langgraph
+langgraph-checkpoint-sqlite
+langchain
+langchain-core
+langchain-ollama
+langchain-text-splitters
+ollama
+
+# Vector database and embeddings
+chromadb
+sentence-transformers
+
+# Data processing
+pandas
+openpyxl
+numpy
+
+# Payment gateway
+razorpay
+
+# HTTP and web research
+requests
+httpx
+beautifulsoup4
+
+# PDF processing and invoice generation
+pypdf
+reportlab
+
+# Voice assistant
+faster-whisper==1.2.1
+av

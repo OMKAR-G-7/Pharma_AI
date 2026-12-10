@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Agentic AI Pharma System — final-year B.Tech AI &amp; Data Science project (frontend demo).">
+<title>Orders · Agentic AI Pharma System</title>
+<link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body data-page="orders" data-portal="admin" data-title="Orders">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <div class="app-main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content" id="main">
+
+<div class="page-head"><div><h2 class="mb-0">Order management</h2><p id="count"></p></div></div>
+<div class="filter-chips mb-2" id="statusChips"></div>
+<div class="toolbar"><div class="search"><i class="fa-solid fa-magnifying-glass"></i><label for="q" class="sr-only">Search orders</label><input type="search" id="q" placeholder="Search by order ID, customer name or email"></div></div>
+<div class="table-wrap"><table class="table" style="min-width:1000px"><thead><tr><th>Order ID</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th><th>Payment (simulated)</th><th>Status</th><th></th></tr></thead><tbody id="ordBody"></tbody></table></div>
+    </main>
+  </div>
+</div>
+<script src="../assets/js/catalog-data.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/orders.js"></script>
+<script src="../assets/js/medicines.js"></script>
+<script src="../assets/js/admin.js"></script>
+</body>
+</html>
