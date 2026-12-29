@@ -1,4 +1,5 @@
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parents[2]
@@ -6,21 +7,35 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 DB_PATH = BASE_DIR / "data" / "pharmagent.db"
 
 
-def get_connection():
-
-    conn = sqlite3.connect(DB_PATH, timeout=15)
-
+def get_connection(path=None, *, timeout=15, read_only=False):
+    database = DB_PATH if path is None else path
+    if read_only:
+        database = Path(database).resolve().as_uri() + "?mode=ro"
+    conn = sqlite3.connect(database, timeout=timeout, uri=read_only)
     conn.row_factory = sqlite3.Row
-
     conn.execute("PRAGMA foreign_keys = ON")
-
     return conn
 
 
 def init_db():
+    """Upgrade the database before serving requests or starting workers."""
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with closing(get_connection()) as conn, conn:
+        conn.execute("BEGIN IMMEDIATE")
+        version = conn.execute("PRAGMA user_version").fetchone()[0]
+        if version > SCHEMA_VERSION:
+            raise RuntimeError(
+                f"Database schema version {version} is newer than this application supports."
+            )
 
-    conn = get_connection()
+        # All versions applied during one startup share the transaction.
+        for next_version, migrate in enumerate(SCHEMA_MIGRATIONS, start=1):
+            if version < next_version:
+                migrate(conn)
+                conn.execute(f"PRAGMA user_version = {next_version}")
 
+
+def _initialize_schema(conn):
     cursor = conn.cursor()
 
     # Medicines table
@@ -36,7 +51,6 @@ def init_db():
     """)
 
     # Inventory table
-        # Inventory table
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS inventory (
             product_id INTEGER PRIMARY KEY,
@@ -268,9 +282,6 @@ def init_db():
         system_agent["role"] != "SYSTEM"
         or system_agent["password_hash"] is not None
     ):
-        conn.rollback()
-        conn.close()
-
         raise RuntimeError(
             "Invalid system order agent identity."
         )
@@ -288,7 +299,7 @@ def init_db():
         )
     """)
 
-        # Medicine catalogue migration
+    # Medicine catalogue migration
     cursor.execute("PRAGMA table_info(medicines)")
 
     medicine_columns = {
@@ -308,6 +319,7 @@ def init_db():
         "is_active": "INTEGER NOT NULL DEFAULT 1",
         "price_source": "TEXT DEFAULT 'UNVERIFIED'",
         "price_inr": "REAL",
+        "conversion_rate": "REAL",
         "price_verified_at": "TIMESTAMP"
     }
 
@@ -340,7 +352,7 @@ def init_db():
         ON medicine_aliases(alias COLLATE NOCASE)
     """)
 
-        # Customer prescription submissions and pharmacist verification
+    # Customer prescription submissions and pharmacist verification
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS prescription_submissions (
             submission_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -394,7 +406,7 @@ def init_db():
     """)
 
 
-        # Agent cart action tracking and duplicate prevention
+    # Agent cart action tracking and duplicate prevention
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS agent_cart_actions (
             action_id TEXT PRIMARY KEY,
@@ -442,6 +454,81 @@ def init_db():
             changed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
         )
     """)
-    conn.commit()
+    from app.database import (
+        migrate_advanced_intelligence,
+        migrate_agent_activity,
+        migrate_financial_management,
+        migrate_inventory_automation,
+        migrate_inventory_intelligence,
+        migrate_inventory_management,
+        migrate_invoice_management,
+        migrate_notifications,
+        migrate_order_automation,
+        migrate_order_management,
+        migrate_order_prescriptions,
+        migrate_payment_init_audit,
+        migrate_prescription_usage,
+        migrate_prescription_validity,
+        migrate_refunds,
+    )
 
-    conn.close()
+    for migration in (
+        migrate_prescription_validity,
+        migrate_order_prescriptions,
+        migrate_prescription_usage,
+        migrate_payment_init_audit,
+        migrate_refunds,
+        migrate_inventory_management,
+        migrate_financial_management,
+        migrate_order_management,
+        migrate_order_automation,
+        migrate_invoice_management,
+        migrate_notifications,
+        migrate_advanced_intelligence,
+        migrate_inventory_intelligence,
+        migrate_inventory_automation,
+        migrate_agent_activity,
+    ):
+        migration.apply_schema(conn)
+
+
+def _enforce_transaction_integrity(conn):
+    from app.migrations import enforce_payment_integrity, enforce_unique_active_cart
+
+    enforce_unique_active_cart.apply_schema(conn)
+    enforce_payment_integrity.apply_schema(conn)
+    conn.execute("""
+        CREATE INDEX IF NOT EXISTS idx_orders_customer
+        ON orders(customer_id, order_id)
+    """)
+    conn.execute("""
+        CREATE INDEX IF NOT EXISTS idx_payments_order
+        ON payment_transactions(order_id)
+    """)
+    conn.execute("""
+        CREATE INDEX IF NOT EXISTS idx_reconciliation_hold_order
+        ON payment_reconciliation_holds(order_id)
+    """)
+
+
+def _initialize_customer_sessions(conn):
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS customer_sessions (
+            token_hash TEXT PRIMARY KEY,
+            customer_id TEXT NOT NULL REFERENCES customers(customer_id),
+            expires_at TEXT NOT NULL
+        )
+    """)
+    conn.execute("""
+        CREATE INDEX IF NOT EXISTS idx_customer_sessions_expires
+        ON customer_sessions(expires_at)
+    """)
+
+
+# Append new migrations so already-applied version numbers retain their meaning.
+SCHEMA_MIGRATIONS = (
+    _initialize_schema,
+    _enforce_transaction_integrity,
+    _initialize_customer_sessions,
+)
+SCHEMA_VERSION = len(SCHEMA_MIGRATIONS)
