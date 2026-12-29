@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Agentic AI Pharma System — final-year B.Tech AI &amp; Data Science project (frontend demo).">
+<title>Register · Agentic AI Pharma System</title>
+<link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/auth.css">
+</head>
+<body data-page="register">
+
+<div class="auth-page">
+
+<aside class="auth-aside">
+  <a href="../index.html" class="logo"><span class="logo-mark"><i class="fa-solid fa-capsules"></i></span><span>Agentic AI <b>Pharma</b></span></a>
+  <div><h2>Your pharmacy, powered by AI.</h2><p>Search medicines, talk to the assistant, upload prescriptions and track every order.</p>
+    <ul class="auth-points"><li><i class="fa-solid fa-robot"></i> AI chat &amp; voice assistant</li><li><i class="fa-solid fa-file-medical"></i> Prescription tracking</li><li><i class="fa-solid fa-box"></i> Order tracking</li></ul></div>
+  <small>Academic demo · sample data only</small>
+</aside>
+  <main class="auth-main">
+    <div class="auth-card">
+      <a href="../index.html" class="back-home"><i class="fa-solid fa-arrow-left"></i> Back to home</a>
+      <h1>Create your account</h1>
+      <p class="sub">Takes less than a minute.</p>
+      <form id="registerForm" novalidate>
+        <div class="field"><label for="name">Full name</label><div class="input-wrap"><i class="fa-solid fa-user"></i><input type="text" id="name" autocomplete="name" placeholder="e.g. Priya Sharma"></div></div>
+        <div class="field"><label for="email">Email address</label><div class="input-wrap"><i class="fa-solid fa-envelope"></i><input type="email" id="email" autocomplete="email" placeholder="you@example.com"></div></div>
+        <div class="field"><label for="phone">Mobile number</label><div class="input-wrap"><i class="fa-solid fa-phone"></i><input type="tel" id="phone" autocomplete="tel" placeholder="10-digit mobile number" inputmode="numeric"></div></div>
+        <div class="form-row">
+          <div class="field"><label for="password">Password</label><div class="input-wrap"><i class="fa-solid fa-lock"></i><input type="password" id="password" autocomplete="new-password" placeholder="Min 8 characters"><button type="button" class="pw-toggle" data-toggle-password="password" aria-label="Show password"><i class="fa-solid fa-eye"></i></button></div></div>
+          <div class="field"><label for="confirm">Confirm password</label><div class="input-wrap"><i class="fa-solid fa-lock"></i><input type="password" id="confirm" autocomplete="new-password" placeholder="Repeat password"><button type="button" class="pw-toggle" data-toggle-password="confirm" aria-label="Show password"><i class="fa-solid fa-eye"></i></button></div></div>
+        </div>
+        <div class="field"><label class="check"><input type="checkbox" id="terms"> I understand this is a demo and my details are stored only in this browser.</label></div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg"><i class="fa-solid fa-user-plus"></i> Create account</button>
+      </form>
+      <p class="auth-foot">Already registered? <a href="login.html">Log in</a></p>
+      <p class="sec-note"><i class="fa-solid fa-triangle-exclamation"></i><span>Passwords are kept in LocalStorage for demo purposes only. Do not reuse a real password.</span></p>
+    </div>
+  </main>
+</div>
+<script src="../assets/js/catalog-data.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/auth.js"></script>
+</body>
+</html>
